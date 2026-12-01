@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>创作工坊 Forges — 五类创作，一个工作台</title>
+<meta name="description" content="创作工坊把图像、视频、语音、音乐与 3D 创作整合进一个桌面应用。全部在本机完成，素材不出设备，正式版一次买断 ¥799。">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<style>
+/* ============================================================
+   设计规范
+   配色：墨 #0b1020 / 主蓝 #2456f0 / 中性灰阶 / 单一强调色
+   字体：系统栈；标题 -0.03em 字距；正文 15px / 1.8
+   节奏：桌面 section 96px、卡片 24px、组件间距 12px 栅格
+   圆角：卡片 16 / 按钮 10 / 徽章 999
+   动效：入场淡入上移 0.5s；悬停 -2px + 阴影；均 0.18s ease
+   ============================================================ */
+:root{
+  --ink:#0b1020; --ink-2:#1c2434; --muted:#5b6472; --muted-2:#8a92a1;
+  --line:#e7eaf0; --line-2:#eef1f6;
+  --brand:#2456f0; --brand-2:#4f7dff; --brand-ink:#1a44c8;
+  --brand-soft:#f0f4ff; --brand-line:#d8e2ff;
+  --bg:#fbfcfe; --white:#fff;
+  --r-card:16px; --r-btn:11px; --r-thumb:12px;
+  --shadow-1:0 1px 2px rgba(11,16,32,.04);
+  --shadow-2:0 4px 14px rgba(11,16,32,.06);
+  --shadow-3:0 24px 60px rgba(16,32,88,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+.narrow{max-width:860px;margin:0 auto}
+
+/* ---------- 入场动效 ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 导航 ---------- */
+header{position:sticky;top:0;z-index:30;background:rgba(251,252,254,.85);
+       backdrop-filter:blur(12px);border-bottom:1px solid var(--line-2)}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.brand .mark{width:32px;height:32px;border-radius:9px;background:var(--ink);color:#fff;flex:none;
+             display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--shadow-1)}
+.brand .mark svg{width:19px;height:19px}
+.brand small{font-weight:500;color:var(--muted-2);font-size:12px;letter-spacing:.08em}
+.links{display:flex;gap:30px;color:var(--muted);font-size:13.5px;font-weight:500}
+.links a{transition:color .18s ease}
+.links a:hover{color:var(--ink)}
+.nav-cta{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;
+         border-radius:var(--r-btn);padding:9px 16px;font-size:13px;font-weight:600;
+         box-shadow:var(--shadow-1);transition:.18s ease;white-space:nowrap}
+.nav-cta:hover{background:var(--ink-2);transform:translateY(-1px)}
+
+/* ---------- 通用排版 ---------- */
+section.block{padding:96px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;
+         letter-spacing:.16em;color:var(--brand);text-transform:uppercase}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--brand)}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.28;letter-spacing:-.03em;margin:14px 0 0;font-weight:800}
+h2 em{font-style:normal;background:linear-gradient(120deg,var(--brand),var(--brand-2));
+      -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:15.5px;line-height:1.8;margin:14px 0 0;max-width:560px}
+.center{text-align:center}
+.center .sub{margin-left:auto;margin-right:auto}
+.head{margin-bottom:40px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:88px 0 96px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(52% 60% at 78% 18%,rgba(36,86,240,.09),transparent 70%),
+             radial-gradient(38% 46% at 12% 82%,rgba(79,125,255,.07),transparent 70%);}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:#fff;
+       border-radius:999px;padding:7px 15px;color:var(--muted);font-size:12.5px;font-weight:500;
+       box-shadow:var(--shadow-1)}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#12b76a;box-shadow:0 0 0 3px rgba(18,183,106,.15)}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.14;letter-spacing:-.04em;font-weight:800;margin:24px 0 0}
+h1 em{font-style:normal;background:linear-gradient(120deg,var(--brand) 10%,var(--brand-2) 90%);
+      -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .desc{color:var(--muted);font-size:16.5px;line-height:1.85;margin:22px 0 0;max-width:480px}
+.hero .desc b{color:var(--ink);font-weight:600}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--r-btn);
+     padding:14px 26px;font-size:14.5px;font-weight:600;transition:.18s ease;cursor:pointer}
+.btn-primary{background:linear-gradient(180deg,var(--brand-2),var(--brand));color:#fff;
+             box-shadow:0 8px 20px rgba(36,86,240,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-primary:hover{filter:brightness(1.05);transform:translateY(-1px);
+                   box-shadow:0 12px 26px rgba(36,86,240,.34)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow-1)}
+.btn-ghost:hover{border-color:#cfd6e2;transform:translateY(-1px)}
+.trust{display:flex;gap:8px 26px;flex-wrap:wrap;margin:28px 0 0;color:var(--muted-2);font-size:12.5px}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust svg{width:14px;height:14px;color:var(--brand);flex:none}
+
+/* ---------- 应用窗口示意 ---------- */
+.stage{position:relative}
+.stage .halo{position:absolute;inset:-8% -6% -4%;background:radial-gradient(50% 55% at 50% 42%,rgba(36,86,240,.16),transparent 72%);filter:blur(6px)}
+.app{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;
+     box-shadow:var(--shadow-3);overflow:hidden}
+.app-shot{display:block;width:100%;height:auto;background:#f6f8fb}
+.track{height:5px;border-radius:99px;background:var(--line-2);margin-top:8px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+.chip{position:absolute;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+      border-radius:999px;padding:8px 14px;font-size:11.5px;font-weight:600;color:var(--ink-2);
+      box-shadow:var(--shadow-2);animation:float 6s ease-in-out infinite}
+.chip svg{width:13px;height:13px;color:var(--brand);flex:none}
+.chip-a{left:-26px;bottom:64px}
+.chip-b{right:-18px;top:-16px;animation-delay:1.6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* ---------- 数字条 ---------- */
+.stats{border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);background:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:34px 28px}
+.stat b{font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat b i{font-style:normal;color:var(--brand)}
+.stat span{display:block;margin-top:4px;color:var(--muted-2);font-size:12.5px}
+
+/* ---------- 对比 ---------- */
+.vs-grid{display:grid;grid-template-columns:1fr 54px 1fr;gap:0;align-items:stretch}
+.vs-card{border:1px solid var(--line);border-radius:var(--r-card);padding:30px 32px;background:#fff}
+.vs-card.good{border-color:var(--brand-line);background:linear-gradient(180deg,#fdfeff,#f4f7ff);
+              box-shadow:0 10px 30px rgba(36,86,240,.07)}
+.vs-card h3{margin:0;font-size:15px;font-weight:700;display:flex;align-items:center;gap:9px}
+.vs-tag{font-size:10.5px;font-weight:700;letter-spacing:.08em;border-radius:6px;padding:3px 8px}
+.vs-card .old-tag{background:#f1f3f7;color:var(--muted)}
+.vs-card .new-tag{background:var(--brand);color:#fff}
+.vs-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:13px}
+.vs-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.65;color:var(--muted)}
+.vs-list li b{color:var(--ink);font-weight:600}
+.vs-list .ic{width:17px;height:17px;flex:none;margin-top:2px;border-radius:50%;
+             display:flex;align-items:center;justify-content:center}
+.vs-list .x{background:#fdeeee;color:#d24343}
+.vs-list .ok{background:var(--brand-soft);color:var(--brand)}
+.vs-arrow{display:flex;align-items:center;justify-content:center}
+.vs-arrow svg{width:22px;height:22px;color:var(--muted-2)}
+
+/* ---------- 能力 ---------- */
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fcard{position:relative;border:1px solid var(--line);border-radius:var(--r-card);padding:26px;
+       background:#fff;box-shadow:var(--shadow-1);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.fcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-2);border-color:var(--brand-line)}
+.fcard .fico{width:42px;height:42px;border-radius:12px;background:var(--brand-soft);
+             display:flex;align-items:center;justify-content:center;color:var(--brand-ink)}
+.fcard .fico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;
+                 stroke-linecap:round;stroke-linejoin:round}
+.fcard h3{margin:16px 0 0;font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+.fcard p{margin:9px 0 0;color:var(--muted);font-size:13.5px;line-height:1.75}
+.fcard .use{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap}
+.fcard .use span{font-size:11px;font-weight:600;color:var(--brand-ink);background:var(--brand-soft);
+                 border:1px solid var(--brand-line);border-radius:999px;padding:3.5px 9px}
+.fcard.all{grid-column:span 3;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
+           background:linear-gradient(115deg,#0c1428,#16244d 55%,#1d3a8f);border:none;color:#fff;
+           box-shadow:0 18px 44px rgba(16,32,88,.22)}
+.fcard.all:hover{transform:translateY(-3px)}
+.fcard.all .fico{background:rgba(255,255,255,.14);color:#fff}
+.fcard.all h3{color:#fff}
+.fcard.all p{color:rgba(255,255,255,.78)}
+.fcard.all .use span{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#eaf0ff}
+
+/* ---------- 流程 ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
+.step{position:relative;border:1px solid var(--line);border-radius:var(--r-card);padding:26px;background:#fff;
+      box-shadow:var(--shadow-1);counter-increment:step}
+.step::before{content:"0" counter(step);font-size:13px;font-weight:800;color:var(--brand);
+              letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.step h3{margin:12px 0 0;font-size:15.5px;font-weight:700}
+.step p{margin:9px 0 0;color:var(--muted);font-size:13.5px;line-height:1.75}
+.step .track{margin-top:16px}
+.step .track i{animation:none;width:100%;opacity:.9}
+
+/* ---------- 三种入口 ---------- */
+.access-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.access-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-card);
+             padding:26px;background:#fff;box-shadow:var(--shadow-1);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.access-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-2);border-color:var(--brand-line)}
+.access-head{display:flex;align-items:center;gap:12px}
+.access-icon{width:42px;height:42px;border-radius:12px;background:var(--brand-soft);color:var(--brand-ink);flex:none;
+             display:flex;align-items:center;justify-content:center}
+.access-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;
+                 stroke-linecap:round;stroke-linejoin:round}
+.access-name{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--brand);line-height:1.2}
+.access-title{font-size:16px;font-weight:800;letter-spacing:-.02em;margin:3px 0 0}
+.access-card p{margin:18px 0 0;color:var(--muted);font-size:13.5px;line-height:1.8}
+.access-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.access-tags span{font-size:11px;font-weight:600;color:var(--muted);background:#f6f8fc;
+                  border:1px solid var(--line-2);border-radius:999px;padding:5px 10px}
+.access-foot{margin-top:auto;padding-top:20px;border-top:1px solid var(--line-2);
+             font-size:12px;color:var(--muted-2)}
+.access-foot b{color:var(--ink-2);font-weight:600}
+
+/* ---------- 定价 ---------- */
+.pricing{position:relative;background:#fff;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.pricing::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(46% 56% at 50% 32%,rgba(36,86,240,.07),transparent 72%)}
+.plan{position:relative;max-width:520px;margin:36px auto 0;background:#fff;border:1px solid var(--brand-line);
+      border-radius:20px;padding:36px 38px;box-shadow:0 24px 60px rgba(36,86,240,.13)}
+.plan .ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--ink);
+              color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:6px 16px;letter-spacing:.06em}
+.plan h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em;text-align:center}
+.plan .plan-sub{text-align:center;color:var(--muted-2);font-size:13px;margin:6px 0 0}
+.plan .price{text-align:center;margin:24px 0 0}
+.plan .price b{font-size:56px;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums;
+               background:linear-gradient(120deg,var(--brand),var(--brand-2));
+               -webkit-background-clip:text;background-clip:text;color:transparent}
+.plan .price span{color:var(--muted);font-size:14px;margin-left:8px}
+.plan ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:13px;font-size:14px}
+.plan li{display:flex;gap:11px;align-items:flex-start;color:var(--ink-2);line-height:1.6}
+.plan li svg{width:17px;height:17px;flex:none;margin-top:3px;color:var(--brand)}
+.plan .btn{width:100%;margin-top:28px}
+.plan-note{text-align:center;color:var(--muted-2);font-size:12.5px;margin:18px 0 0}
+
+/* ---------- 问答 ---------- */
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:20px 4px;font-size:15px;font-weight:600;list-style:none;
+        display:flex;justify-content:space-between;align-items:center;gap:16px;transition:color .18s ease}
+summary:hover{color:var(--brand-ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;font-weight:300;color:var(--muted-2);flex:none}
+details[open] summary::after{content:"−"}
+details p{margin:0;padding:0 4px 20px;color:var(--muted);font-size:14px;line-height:1.85;max-width:640px}
+
+/* ---------- 收尾 ---------- */
+.finale{position:relative;background:#0c1428;color:#fff;overflow:hidden}
+.finale::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(46% 70% at 50% 0%,rgba(36,86,240,.35),transparent 70%),
+             radial-gradient(30% 50% at 85% 90%,rgba(79,125,255,.18),transparent 70%)}
+.finale .inner{position:relative;text-align:center;padding:100px 0}
+.finale h2{color:#fff}
+.finale .sub{color:rgba(255,255,255,.68);margin:16px auto 0}
+.finale .btn-primary{margin-top:34px;padding:15px 34px;font-size:15px}
+
+/* ---------- 页脚 ---------- */
+footer{background:#0c1428;color:rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:30px;padding-bottom:34px;font-size:12.5px}
+footer .f-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:14px}
+footer .f-brand .mark{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.14);color:#7da2ff;flex:none;
+                      display:inline-flex;align-items:center;justify-content:center}
+footer .f-brand .mark svg{width:16px;height:16px}
+footer a{color:rgba(255,255,255,.75);transition:color .18s ease}
+footer a:hover{color:#fff}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .stage{max-width:600px}
+  .links{display:none}
+}
+@media(max-width:760px){
+  section.block{padding:64px 0}
+  .hero{padding:56px 0 72px}
+  .wrap{padding:0 20px}
+  .stats .wrap{grid-template-columns:repeat(2,1fr);gap:24px 16px}
+  .vs-grid{grid-template-columns:1fr}
+  .vs-arrow{padding:8px 0}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fcard.all{grid-column:span 2;grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .access-grid{grid-template-columns:1fr}
+  .chip-a{left:-6px}
+  .chip-b{right:-6px}
+}
+@media(max-width:520px){
+  .fgrid{grid-template-columns:1fr}
+  .fcard.all{grid-column:span 1}
+  .plan{padding:30px 24px}
+  .plan .price b{font-size:46px}
+  .nav-cta{font-size:12px;padding:8px 13px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 品牌图形（forges-ui 官方 logo） ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="forges-logo" viewBox="0 0 1024 1024">
+    <path fill="currentColor" d="M793.514667 535.822222a17.905778 17.905778 0 0 0 3.811555-25.6l-60.785778-79.473778a17.962667 17.962667 0 0 1-2.744888-16.853333l32.625777-93.824a18.048 18.048 0 0 0 0-11.747555 18.858667 18.858667 0 0 0-23.765333-11.477334l-96.284444 31.857778a19.157333 19.157333 0 0 1-17.251556-2.645333l-81.493333-59.335111a19.057778 19.057778 0 0 0-11.605334-3.612445 18.56 18.56 0 0 0-18.403555 18.531556l1.336889 99.143111c0.056889 6.087111-2.929778 11.804444-7.921778 15.189333l-83.000889 57.315556a17.820444 17.820444 0 0 0-7.978667 17.991111c1.137778 7.054222 6.357333 12.743111 13.255111 14.464l85.646223 20.565333-296.789334 232.760889c-6.912 5.717333-12.515556 12.856889-16.497777 20.935111a64.142222 64.142222 0 0 0 12.984888 74.311111 67.783111 67.783111 0 0 0 75.733334 12.657778 68.309333 68.309333 0 0 0 21.788444-16.042667L559.189333 539.448889l13.667556 82.56c1.251556 3.882667 3.754667 7.224889 7.096889 9.514667a19.057778 19.057778 0 0 0 26.197333-4.465778l58.709333-81.137778a19.000889 19.000889 0 0 1 15.559112-7.722667l101.603555 1.251556c4.124444 0.071111 8.149333-1.194667 11.491556-3.626667zM266.040889 450.702222c30.677333 0.497778 55.950222-24.974222 56.462222-56.888889-0.540444-31.928889-25.799111-57.372444-56.462222-56.888889-30.663111-0.483556-55.907556 24.96-56.448 56.888889 0.512 31.914667 25.784889 57.386667 56.462222 56.888889z m516.977778 264.206222c-23.210667-0.256-42.296889 18.375111-42.780445 41.756445-0.512 23.395556 17.777778 42.823111 40.96 43.576889 23.751111 0.369778 43.292444-18.716444 43.690667-42.666667 0-23.381333-18.673778-42.410667-41.884445-42.666667zM430.520889 227.555556c15.36 0.199111 27.960889-12.330667 28.231111-28.032 0-15.928889-12.657778-28.856889-28.231111-28.856889-15.587556 0-28.231111 12.928-28.231111 28.856889 0.256 15.701333 12.885333 28.216889 28.231111 28.032z"/>
+  </symbol>
+</svg>
+
+<!-- ============ 导航 ============ -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="创作工坊 Forges 首页">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><use href="#forges-logo"/></svg></span>
+      创作工坊 <small>FORGES</small>
+    </a>
+    <nav class="links" aria-label="页面导航">
+      <a href="#why">为什么选它</a>
+      <a href="#features">五类能力</a>
+      <a href="#how">使用流程</a>
+      <a href="#access">接入方式</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="nav-cta" href="#pricing">正式版 ¥799</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ Hero ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="badge"><span class="dot"></span>五合一创作工作台 · 本机运行 · 一次买断</span>
+        <h1>五种创作，<br>装进<em>一个工作台</em></h1>
+        <p class="desc">图像、视频、语音、音乐、3D——过去要开五个软件，现在只用一个。
+          素材与成品都留在<b>你自己的电脑</b>里，不排队、不订阅、不按次付费。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#pricing">查看定价 ¥799</a>
+          <a class="btn btn-ghost" href="#features">看看能做什么</a>
+        </div>
+        <div class="trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>素材不出设备</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>断网可用</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>无订阅续费</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>单设备授权</span>
+        </div>
+      </div>
+
+      <div class="stage reveal" style="transition-delay:.12s">
+        <div class="halo" aria-hidden="true"></div>
+        <div class="app">
+          <img class="app-shot" src="hero-shot.png" width="1624" height="735" loading="eager" fetchpriority="high"
+               alt="创作工坊桌面界面：资产库统一管理音频、图片、视频与 3D 素材；任务队列集中统计与调度；参数、输入与输出设置分区清晰">
+        </div>
+        <div class="chip chip-a">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          素材不出设备
+        </div>
+        <div class="chip chip-b">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/></svg>
+          5 类能力 · 一处管理
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 数字条 ============ -->
+  <section class="stats">
+    <div class="wrap reveal">
+      <div class="stat"><b>5<i> 类</i></b><span>创作能力，一个应用全覆盖</span></div>
+      <div class="stat"><b>1<i> 个</i></b><span>任务列表，统一排队与管理</span></div>
+      <div class="stat"><b>0<i> 元</i></b><span>订阅费与按次计费，永远没有</span></div>
+      <div class="stat"><b>¥799</b><span>正式版一次买断，长期使用</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 为什么选它 ============ -->
+  <section id="why" class="block">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Why Forges</span>
+        <h2>少开四个软件，<em>少操一份心</em></h2>
+        <p class="sub">创作工坊把常用创作能力收拢到一处：一个入口、一份任务列表、一次授权。</p>
+      </div>
+      <div class="vs-grid reveal">
+        <div class="vs-card">
+          <h3>以前 <span class="vs-tag old-tag">分散工作</span></h3>
+          <ul class="vs-list">
+            <li><span class="ic x"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span><span>做一条短片，要在图片、配音、音乐、视频软件间反复导入导出</span></li>
+            <li><span class="ic x"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span><span>未发布的画面、客户素材，都得先上传到别人的服务器</span></li>
+            <li><span class="ic x"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span><span>按张计费、按月续费，用得越多成本越高</span></li>
+            <li><span class="ic x"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span><span>自己搭环境、拼脚本，动不动就出错</span></li>
+          </ul>
+        </div>
+        <div class="vs-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="vs-card good">
+          <h3>现在 <span class="vs-tag new-tag">创作工坊</span></h3>
+          <ul class="vs-list">
+            <li><span class="ic ok"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span><span><b>接着做</b>：五类能力在同一应用里流转，任务统一排队</span></li>
+            <li><span class="ic ok"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span><span><b>不上传</b>：所有创作在本机完成，素材和成品留在你电脑里</span></li>
+            <li><span class="ic ok"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span><span><b>一次买断</b>：¥799 之后没有月费，做得越多越划算</span></li>
+            <li><span class="ic ok"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span><span><b>打开就用</b>：选能力、填内容、看结果，流程连贯不折腾</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 五类能力 ============ -->
+  <section id="features" class="block" style="background:#fff;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Capabilities</span>
+        <h2>一个应用，<em>覆盖五种创作</em></h2>
+        <p class="sub">从一张图、一句话，到一段视频、一首配乐——常用创作流程都在这里。</p>
+      </div>
+      <div class="fgrid">
+        <div class="fcard reveal">
+          <div class="fico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4.5 17.5 10 12.5l3 3 2.5-2.5 4 4"/></svg></div>
+          <h3>图像创作</h3>
+          <p>按描述生成图片、在原图上改图、拆出可继续编辑的图层、把模糊图变清晰。</p>
+          <div class="use"><span>生成</span><span>改图</span><span>分层</span><span>清晰化</span></div>
+        </div>
+        <div class="fcard reveal" style="transition-delay:.06s">
+          <div class="fico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M10.5 9.3v5.4l4.6-2.7z" fill="currentColor" stroke="none"/><path d="M8 20.5h8"/></svg></div>
+          <h3>视频创作</h3>
+          <p>用图片生成短片，参考已有片段继续创作，也能让视频画面更清晰。</p>
+          <div class="use"><span>图生视频</span><span>参考生成</span><span>清晰化</span></div>
+        </div>
+        <div class="fcard reveal" style="transition-delay:.12s">
+          <div class="fico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></svg></div>
+          <h3>语音合成</h3>
+          <p>文字转语音、声音克隆、音色设计，配音时从音色库直接调用。</p>
+          <div class="use"><span>配音</span><span>克隆</span><span>音色设计</span></div>
+        </div>
+        <div class="fcard reveal">
+          <div class="fico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
+          <h3>音乐创作</h3>
+          <p>用一段描述生成背景音乐，为短片、演示和播客配上合适的声音。</p>
+          <div class="use"><span>文生音乐</span></div>
+        </div>
+        <div class="fcard reveal" style="transition-delay:.06s">
+          <div class="fico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.2v9.6L12 21l-8-4.2V7.2z"/><path d="M12 12 20 7.2M12 12v9M12 12 4 7.2"/></svg></div>
+          <h3>3D 创作</h3>
+          <p>用一张图片生成立体模型，快速拿到可以继续加工的造型。</p>
+          <div class="use"><span>图生 3D</span></div>
+        </div>
+        <div class="fcard reveal" style="transition-delay:.12s">
+          <div class="fico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.2"/></svg></div>
+          <h3>统一管理</h3>
+          <p>同一份任务列表看进度、取消排队、回看结果；切换创作时自动收拾好上一次的现场。</p>
+          <div class="use"><span>任务队列</span><span>进度与取消</span></div>
+        </div>
+        <div class="fcard all reveal">
+          <div class="fico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.2v9.6L12 21l-8-4.2V7.2z"/><path d="M12 12 20 7.2M12 12v9M12 12 4 7.2"/></svg></div>
+          <div>
+            <h3>一处授权，全部开放</h3>
+            <p>正式版用一个授权覆盖全部创作能力与音色音效，不用逐项付费，也不用注册账号。</p>
+            <div class="use"><span>单设备授权</span><span>离线使用</span><span>包含更新</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 使用流程 ============ -->
+  <section id="how" class="block">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>从想法到成品，<em>只要三步</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <h3>选一种创作</h3>
+          <p>在左侧选图像、视频、语音、音乐或 3D，进入对应的工作区。</p>
+          <div class="track"><i></i></div>
+        </div>
+        <div class="step reveal" style="transition-delay:.08s">
+          <h3>写下你要的</h3>
+          <p>填一句描述，或放上一张自己的图、一段参考素材。</p>
+          <div class="track"><i style="width:62%"></i></div>
+        </div>
+        <div class="step reveal" style="transition-delay:.16s">
+          <h3>在列表里取结果</h3>
+          <p>提交后继续做别的事，任务排好队推进，完成即可查看。</p>
+          <div class="track"><i style="width:100%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 三种入口 ============ -->
+  <section id="access" class="block" style="background:#fff;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Ways to use</span>
+        <h2>同一套能力，<em>三种入口</em></h2>
+        <p class="sub">桌面里集中创作，命令行里批处理，或者交给你的 AI 助手——背后是同一个本地工作台，正式版全部包含。</p>
+      </div>
+      <div class="access-grid">
+        <article class="access-card reveal">
+          <div class="access-head">
+            <div class="access-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="6.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2"/><path d="M7 7.25h.01M7 16.75h.01M11 7.25h6M11 16.75h6"/></svg>
+            </div>
+            <div>
+              <div class="access-name">SERVER</div>
+              <h3 class="access-title">本地服务</h3>
+            </div>
+          </div>
+          <p>启动一次，桌面界面、命令行和技能包共用同一个工作台。任务统一排队、进度统一查看，所有创作都在你的电脑上完成。</p>
+          <div class="access-tags"><span>统一任务队列</span><span>一次授权</span><span>本机运行</span></div>
+          <div class="access-foot">适合 <b>日常集中创作</b></div>
+        </article>
+        <article class="access-card reveal" style="transition-delay:.08s">
+          <div class="access-head">
+            <div class="access-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m7 9.5 3 2.7-3 2.7M12.5 15.5h4.5"/></svg>
+            </div>
+            <div>
+              <div class="access-name">CLI</div>
+              <h3 class="access-title">命令行</h3>
+            </div>
+          </div>
+          <p>五类创作都有对应命令。写个脚本就能批量出图、批量配音，也能随时查询任务、取消排队，把创作接进你自己的自动化流程。</p>
+          <div class="access-tags"><span>批量处理</span><span>任务查询与取消</span><span>脚本调用</span></div>
+          <div class="access-foot">适合 <b>批量与自动化</b></div>
+        </article>
+        <article class="access-card reveal" style="transition-delay:.16s">
+          <div class="access-head">
+            <div class="access-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>
+            </div>
+            <div>
+              <div class="access-name">SKILL</div>
+              <h3 class="access-title">AI 助手技能</h3>
+            </div>
+          </div>
+          <p>给 AI 助手装上创作技能。用平常的话说一句「画一张插图」「给这段视频配音」，助手就会挑对工具、走完流程。还附带短剧生产模板，剧本、分镜与资产清单都能整理好。</p>
+          <div class="access-tags"><span>自然语言驱动</span><span>自动选工具</span><span>附带短剧模板</span></div>
+          <div class="access-foot">适合 <b>用对话完成创作</b></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 定价 ============ -->
+  <section id="pricing" class="block pricing">
+    <div class="wrap">
+      <div class="head center reveal" style="margin-bottom:0">
+        <span class="eyebrow">Pricing</span>
+        <h2>一次买断，<em>五类能力全开放</em></h2>
+        <p class="sub">没有月费，没有按次计费。正式版按单台设备授权，长期使用。</p>
+      </div>
+      <div class="plan reveal">
+        <span class="ribbon">正式版</span>
+        <h3>创作工坊</h3>
+        <p class="plan-sub">适合想把创作留在自己电脑上的你</p>
+        <p class="price"><b>¥799</b><span>/ 一次性买断</span></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>图像、视频、语音、音乐、3D 全部开放，无功能限制</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>音色与音效能力一并包含</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>本机使用，无需联网验证，无需注册账号</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>包含后续版本更新</span></li>
+        </ul>
+        <a class="btn btn-primary" href="mailto:contact@cd-ii.com?subject=%E8%B4%AD%E4%B9%B0%20%E5%88%9B%E4%BD%9C%E5%B7%A5%E5%9D%8A%20%E6%AD%A3%E5%BC%8F%E7%89%88">联系购买正式版 →</a>
+        <p class="plan-note">想了解更多，欢迎来信：contact@cd-ii.com</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 常见问题 ============ -->
+  <section id="faq" class="block">
+    <div class="wrap narrow">
+      <div class="head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>常见问题</h2>
+      </div>
+      <div class="reveal">
+        <details>
+          <summary>创作过程需要联网吗？</summary>
+          <p>不需要。图像、视频、语音、音乐和 3D 创作都在本机完成，素材和成品都留在你的电脑里，断网也能继续用。</p>
+        </details>
+        <details>
+          <summary>正式版包含哪些能力？</summary>
+          <p>五类创作全部开放，另含音色与音效管理。同一份授权覆盖所有功能，没有单独的加购项。</p>
+        </details>
+        <details>
+          <summary>后续还会有费用吗？</summary>
+          <p>没有订阅费，也不按使用次数收费。¥799 是正式版的一次性费用，后续版本更新同样包含在内。</p>
+        </details>
+        <details>
+          <summary>可以在多台电脑上使用吗？</summary>
+          <p>正式版按单台设备授权。换电脑或增加设备时，来信联系我们处理。</p>
+        </details>
+        <details>
+          <summary>本地服务、命令行和技能包要另外收费吗？</summary>
+          <p>不用。三种入口都包含在正式版里，同一份授权即可使用，没有单独的加购项。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 收尾 ============ -->
+  <section class="finale">
+    <div class="inner wrap reveal">
+      <span class="eyebrow" style="color:#9db9ff">Get Started</span>
+      <h2>创作工具，就该<em style="background:linear-gradient(120deg,#7da2ff,#c3d6ff);-webkit-background-clip:text;background-clip:text">听你的</em></h2>
+      <p class="sub">五类能力收进一个应用，素材留在自己的电脑里。</p>
+      <a class="btn btn-primary" href="#pricing">查看正式版 ¥799</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><use href="#forges-logo"/></svg></span>
+      创作工坊 Forges
+    </div>
+    <span>五类创作，一个工作台</span>
+    <a href="mailto:contact@cd-ii.com">contact@cd-ii.com</a>
+    <span>© 2026 创作工坊</span>
+  </div>
+</footer>
+
+<script>
+// 滚动入场（尊重系统减动效设置由 CSS 层处理）
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);} });
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+
+</body>
+</html>
