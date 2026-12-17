@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="fav-flow" x1="18" y1="24" x2="30" y2="24" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#93c5fd" />
+      <stop offset="1" stop-color="#2563eb" />
+    </linearGradient>
+  </defs>
+  <g stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g stroke="#93c5fd">
+      <ellipse cx="10" cy="12" rx="6.5" ry="3" />
+      <path d="M3.5 12v18a6.5 3 0 0 0 13 0V12" />
+    </g>
+    <g stroke="#2563eb">
+      <ellipse cx="38" cy="12" rx="6.5" ry="3" />
+      <path d="M31.5 12v18a6.5 3 0 0 0 13 0V12" />
+    </g>
+    <g stroke="url(#fav-flow)">
+      <path d="M18 24h12" />
+      <path d="M22 18.5 17 24l5 5.5" />
+      <path d="M26 18.5 31 24l-5 5.5" />
+    </g>
+  </g>
+</svg>
