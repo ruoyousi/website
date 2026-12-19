@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="200" height="200"><path d="M795.712 251.84A288 288 0 0 1 672 800H512v-83.2h160a204.8 204.8 0 0 0 46.72-404.224l76.992-60.736zM512 224v83.2H352a204.8 204.8 0 0 0-46.72 404.224l-76.992 60.736A288 288 0 0 1 352 224H512z" fill="#1296db"/><path d="M682.688 268.8L512 396.8v-256zM341.312 755.2L512 627.2v256z" fill="#d4237a"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="200" height="200" role="img" aria-label="实时计算平台 Continue">
+  <defs>
+    <linearGradient id="ct" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#be185d"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#ct)"/>
+  <g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round">
+    <path d="M22 46h26M22 64h18M22 82h26"/>
+    <path d="M80 46h26M88 64h18M80 82h26"/>
+  </g>
+  <path d="M70 28 44 70h14l-4 30 30-44H68l6-28z" fill="#fff"/>
+  <circle cx="64" cy="64" r="46" fill="none" stroke="#fff" stroke-width="2" opacity=".18" stroke-dasharray="4 8"/>
+</svg>

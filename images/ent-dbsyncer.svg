@@ -1,23 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="200" height="200" role="img" aria-label="数据同步平台 DBSyncer">
   <defs>
-    <linearGradient id="fav-flow" x1="18" y1="24" x2="30" y2="24" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#93c5fd" />
-      <stop offset="1" stop-color="#2563eb" />
+    <linearGradient id="db" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
     </linearGradient>
   </defs>
-  <g stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <g stroke="#93c5fd">
-      <ellipse cx="10" cy="12" rx="6.5" ry="3" />
-      <path d="M3.5 12v18a6.5 3 0 0 0 13 0V12" />
-    </g>
-    <g stroke="#2563eb">
-      <ellipse cx="38" cy="12" rx="6.5" ry="3" />
-      <path d="M31.5 12v18a6.5 3 0 0 0 13 0V12" />
-    </g>
-    <g stroke="url(#fav-flow)">
-      <path d="M18 24h12" />
-      <path d="M22 18.5 17 24l5 5.5" />
-      <path d="M26 18.5 31 24l-5 5.5" />
-    </g>
+  <rect width="128" height="128" rx="28" fill="url(#db)"/>
+  <g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="38" cy="44" rx="15" ry="6"/>
+    <path d="M23 44v36c0 3.3 6.7 6 15 6s15-2.7 15-6V44"/>
+    <path d="M23 62c0 3.3 6.7 6 15 6s15-2.7 15-6"/>
+    <ellipse cx="90" cy="44" rx="15" ry="6"/>
+    <path d="M75 44v36c0 3.3 6.7 6 15 6s15-2.7 15-6V44"/>
+    <path d="M75 62c0 3.3 6.7 6 15 6s15-2.7 15-6"/>
+    <path d="M58 48h12m0 0-5-5m5 5-5 5"/>
+    <path d="M70 80H58m0 0 5-5m-5 5 5 5"/>
   </g>
 </svg>

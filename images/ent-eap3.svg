@@ -1,2 +1,27 @@
-<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1660212168160" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2346" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="200"><defs><style type="text/css">@font-face { font-family: feedback-iconfont; src: url("//at.alicdn.com/t/font_1031158_u69w8yhxdu.woff2?t=1630033759944") format("woff2"), url("//at.alicdn.com/t/font_1031158_u69w8yhxdu.woff?t=1630033759944") format("woff"), url("//at.alicdn.com/t/font_1031158_u69w8yhxdu.ttf?t=1630033759944") format("truetype"); }
-</style></defs><path d="M512 159.99999969m-127.99999969 0a127.99999969 127.99999969 0 1 0 255.99999938 0 127.99999969 127.99999969 0 1 0-255.99999938 0Z" p-id="2347" fill="#1296db"></path><path d="M192.00000031 696.00000031m-128.00000062 0a127.99999969 127.99999969 0 1 0 256.00000031 0 127.99999969 127.99999969 0 1 0-256.00000031 0Z" p-id="2348" fill="#1296db"></path><path d="M827.19999969 696.00000031m-127.99999969 0a127.99999969 127.99999969 0 1 0 256.00000031 0 127.99999969 127.99999969 0 1 0-256.00000031 0Z" p-id="2349" fill="#1296db"></path><path d="M687.79200031 265.10400031a303.19999969 303.19999969 0 0 1 126.70399969 226.49599969c4.20799969-0.25600031 8.43199969-0.40000031 12.70399969-0.40000031a204.06400031 204.06400031 0 0 1 83.96800031 17.952 396.528 396.528 0 0 0-116.88-279.42399938 401.83999969 401.83999969 0 0 0-77.68000031-60.68800031 203.64799969 203.64799969 0 0 1-28.81599938 96.06400031zM642.92799969 785.43999969a302.81599969 302.81599969 0 0 1-265.728-1.92A205.60000031 205.60000031 0 0 1 315.2 859.55199969a400.49599969 400.49599969 0 0 0 390.72 1.60000031 205.64800031 205.64800031 0 0 1-62.99200031-75.71200031zM192.00000031 491.19999969c5.88799969 0 11.712 0.25600031 17.472 0.75200062a303.19999969 303.19999969 0 0 1 126.72-226.848 203.64799969 203.64799969 0 0 1-28.8-96 401.83999969 401.83999969 0 0 0-77.68000031 60.68799938 396.48 396.48 0 0 0-116.80000031 277.32800062A204.16000031 204.16000031 0 0 1 192.00000031 491.19999969z" p-id="2350" fill="#1296db"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="200" height="200" role="img" aria-label="微服务应用平台 EAP3">
+  <defs>
+    <linearGradient id="eap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#eap)"/>
+  <g fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round">
+    <path d="M50 40 78 40M50 64 78 64M50 88 78 88M64 36v-8M64 92v8" opacity=".55"/>
+  </g>
+  <g fill="#fff">
+    <rect x="34" y="32" width="16" height="16" rx="4"/>
+    <rect x="78" y="32" width="16" height="16" rx="4"/>
+    <rect x="34" y="56" width="16" height="16" rx="4"/>
+    <rect x="78" y="56" width="16" height="16" rx="4"/>
+    <rect x="34" y="80" width="16" height="16" rx="4"/>
+    <rect x="78" y="80" width="16" height="16" rx="4"/>
+  </g>
+  <rect x="52" y="52" width="24" height="24" rx="6" fill="#fff"/>
+  <g fill="#0369a1">
+    <rect x="57" y="57" width="5" height="5" rx="1"/>
+    <rect x="66" y="57" width="5" height="5" rx="1"/>
+    <rect x="57" y="66" width="5" height="5" rx="1"/>
+    <rect x="66" y="66" width="5" height="5" rx="1"/>
+  </g>
+</svg>
