@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="200" height="200" role="img" aria-label="数据治理平台 DGP">
+  <defs>
+    <linearGradient id="dgp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#dgp)"/>
+  <!-- 治理连接节点（标准/质量/血缘） -->
+  <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".55">
+    <path d="M64 62 34 44M64 62 94 44M64 62 34 84M64 62 94 84"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="34" cy="44" r="5"/>
+    <circle cx="94" cy="44" r="5"/>
+    <circle cx="34" cy="84" r="5"/>
+    <circle cx="94" cy="84" r="5"/>
+  </g>
+  <!-- 中心数据库 -->
+  <g fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="64" cy="60" rx="17" ry="6.5"/>
+    <path d="M47 60v26c0 3.6 7.6 6.5 17 6.5s17-2.9 17-6.5V60"/>
+    <path d="M47 73c0 3.6 7.6 6.5 17 6.5s17-2.9 17-6.5"/>
+  </g>
+  <!-- 顶部盾牌（治理/安全） -->
+  <path d="M64 20 78 26v11c0 9-6 14.8-14 18-8-3.2-14-9-14-18V26z" fill="#fff" opacity=".95"/>
+  <path d="m58 36 4 4 8-9" fill="none" stroke="#0f766e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
