@@ -6,6 +6,21 @@
 <title>无限画布 InfCanvas — 本地优先的离线画布编辑器</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml" />
 <meta name="description" content="无限画布 InfCanvas：本地优先、完全离线的无限画布桌面编辑器。图片·文字·音视频节点混排，多轨时间线剪辑、资产库一站收纳；缩放/旋转/裁剪只记元数据，原图永不被改写；本地 AI 生图、图编辑、图分层。买断价 ￥399，数据不出本机。" />
+<script>
+/* Language bootstrap: run before first paint. Saved choice > browser language. */
+(function () {
+  var lang = 'zh';
+  try {
+    var saved = localStorage.getItem('site-lang');
+    if (saved === 'zh' || saved === 'en') { lang = saved; }
+    else if (navigator.language && !/^zh/i.test(navigator.language)) { lang = 'en'; }
+  } catch (e) {}
+  if (lang === 'en') {
+    document.documentElement.classList.add('lang-en');
+    document.documentElement.lang = 'en';
+  }
+})();
+</script>
 <style>
 :root{
   --bg:#f7faff; --surface:#ffffff; --surface2:#eef4ff;
@@ -120,7 +135,21 @@ img{display:block;max-width:100%}
 .contact-mail{display:inline-block;margin-top:16px;color:var(--brand);font-size:16px;font-weight:600;border-bottom:1px dashed var(--brand);padding-bottom:2px}
 .contact-mail:hover{opacity:.85}
 .contact .cta{margin-top:0}
-/* footer */
+/* ---------- i18n toggle ---------- */
+html:not(.lang-en) .t-en{display:none}
+html.lang-en .t-zh{display:none}
+.lang-switch{
+  display:inline-flex;align-items:center;gap:7px;flex:none;
+  padding:7px 13px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface);color:var(--dim);font-size:13px;font-weight:600;
+  cursor:pointer;transition:color .2s,border-color .2s,transform .15s;
+  font-family:inherit;
+}
+.lang-switch:hover{color:var(--brand);border-color:var(--brand)}
+.lang-switch:active{transform:scale(.97)}
+.lang-switch svg{width:14px;height:14px;opacity:.7}
+
+/* ---------- footer ---------- */
 .footer{border-top:1px solid var(--border);padding:34px 0;color:var(--faint);font-size:13px}
 .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .footer a{color:var(--dim)}
@@ -156,17 +185,21 @@ img{display:block;max-width:100%}
   <div class="container nav-inner">
     <a class="brand" href="#top">
       <img class="logo" src="logo.svg" alt="InfCanvas" />
-      <span>无限画布 InfCanvas <span class="en">本地优先的离线画布编辑器</span></span>
+      <span>无限画布 InfCanvas <span class="en"><span class="t-zh">本地优先的离线画布编辑器</span><span class="t-en">The local-first offline canvas editor</span></span></span>
     </a>
     <div class="nav-links">
-      <a href="#core">核心能力</a>
-      <a href="#studio">创作工作台</a>
-      <a href="#features">功能清单</a>
-      <a href="#ai">AI 增强</a>
-      <a href="#local">本地优先</a>
-      <a href="#free">买断价 ￥399</a>
-      <a href="#contact">联系</a>
+      <a href="#core"><span class="t-zh">核心能力</span><span class="t-en">Core</span></a>
+      <a href="#studio"><span class="t-zh">创作工作台</span><span class="t-en">Studio</span></a>
+      <a href="#features"><span class="t-zh">功能清单</span><span class="t-en">Features</span></a>
+      <a href="#ai"><span class="t-zh">AI 增强</span><span class="t-en">AI Boost</span></a>
+      <a href="#local"><span class="t-zh">本地优先</span><span class="t-en">Local-First</span></a>
+      <a href="#free"><span class="t-zh">买断价 ￥399</span><span class="t-en">￥399 one-time</span></a>
+      <a href="#contact"><span class="t-zh">联系</span><span class="t-en">Contact</span></a>
     </div>
+    <button id="lang-switch" class="lang-switch" type="button" aria-label="Switch language">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9z"/></svg>
+      <span class="t-zh">EN</span><span class="t-en">中文</span>
+    </button>
   </div>
 </nav>
 
@@ -174,8 +207,8 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="sec-head center" data-reveal>
       <div class="eyebrow">PRODUCT</div>
-      <h2>一块画布，装下你的全部素材</h2>
-      <p>图片、文字、音频、视频节点同处一屏；无限平移缩放，参考图与迭代稿随手摆放。</p>
+      <h2><span class="t-zh">一块画布，装下你的全部素材</span><span class="t-en">One canvas for all your materials</span></h2>
+      <p><span class="t-zh">图片、文字、音频、视频节点同处一屏；无限平移缩放，参考图与迭代稿随手摆放。</span><span class="t-en">Images, text, audio and video nodes on one screen; pan and zoom without limits — references and drafts right where you need them.</span></p>
     </div>
     <div class="prod-shot" data-reveal>
       <div class="shot-clean">
@@ -189,15 +222,15 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="hero-grid">
       <div>
-        <h1>把灵感，收进一块<br /><span class="hl">无限画布</span></h1>
-        <p class="lead">本地优先、完全离线的无限画布桌面编辑器。<b>参考素材、多版迭代稿、文字备注</b>放进同一可视空间，把精力留在创作本身，而不是找文件、存版本。</p>
-        <p class="tagline">缩放、旋转、裁剪只记录元数据，<b>原图永不被改写</b>；多轨时间线剪辑、资产库一站收纳，全程离线、数据不出本机。</p>
+        <h1><span class="t-zh">把灵感，收进一块<br /><span class="hl">无限画布</span></span><span class="t-en">Gather inspiration on one<br /><span class="hl">infinite canvas</span></span></h1>
+        <p class="lead"><span class="t-zh">本地优先、完全离线的无限画布桌面编辑器。<b>参考素材、多版迭代稿、文字备注</b>放进同一可视空间，把精力留在创作本身，而不是找文件、存版本。</span><span class="t-en">A local-first, fully offline infinite-canvas desktop editor. Keep <b>references, iterations and notes</b> in one visual space — spend your energy creating, not hunting files.</span></p>
+        <p class="tagline"><span class="t-zh">缩放、旋转、裁剪只记录元数据，<b>原图永不被改写</b>；多轨时间线剪辑、资产库一站收纳，全程离线、数据不出本机。</span><span class="t-en">Zoom, rotate and crop are metadata-only — <b>originals are never rewritten</b>; multi-track timeline editing and an asset library keep everything together. Fully offline, data stays on your machine.</span></p>
         <div class="cta">
           <a class="btn btn-primary" href="https://cd-ii.com/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            立即购买
+            <span class="t-zh">立即购买</span><span class="t-en">Buy now</span>
           </a>
-          <a class="btn btn-ghost" href="#core">了解核心能力</a>
+          <a class="btn btn-ghost" href="#core"><span class="t-zh">了解核心能力</span><span class="t-en">Explore core capabilities</span></a>
         </div>
       </div>
       <div class="mock" data-reveal>
@@ -207,7 +240,7 @@ img{display:block;max-width:100%}
         </div>
         <video controls preload="metadata" playsinline>
           <source src="intro.mp4" type="video/mp4" />
-          您的浏览器不支持视频播放，请升级后重试。
+          <span class="t-zh">您的浏览器不支持视频播放，请升级后重试。</span><span class="t-en">Your browser does not support video playback.</span>
         </video>
       </div>
     </div>
@@ -218,29 +251,29 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="sec-head" data-reveal>
       <div class="eyebrow">CORE</div>
-      <h2>四件核心的事，做到极致</h2>
-      <p>不堆功能，只把「把素材收拢到一处、且不让原稿冒险」这件事做完整。</p>
+      <h2><span class="t-zh">四件核心的事，做到极致</span><span class="t-en">Four core things, done to perfection</span></h2>
+      <p><span class="t-zh">不堆功能，只把「把素材收拢到一处、且不让原稿冒险」这件事做完整。</span><span class="t-en">No feature bloat — just a complete answer to gathering materials in one place without risking your originals.</span></p>
     </div>
     <div class="grid4">
       <div class="card" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg></div>
-        <h3>无限画布空间</h3>
-        <p>鼠标拖拽平移、滚轮缩放，画布没有边界；参考图、迭代稿、文字备注随手摆放，全局一眼尽览。</p>
+        <h3><span class="t-zh">无限画布空间</span><span class="t-en">Infinite canvas space</span></h3>
+        <p><span class="t-zh">鼠标拖拽平移、滚轮缩放，画布没有边界；参考图、迭代稿、文字备注随手摆放，全局一眼尽览。</span><span class="t-en">Drag to pan, scroll to zoom — the canvas has no borders; references, drafts and notes sit wherever you like, all visible at a glance.</span></p>
       </div>
       <div class="card" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <h3>原图永不被改写</h3>
-        <p>缩放、旋转、裁剪只把比例、角度、保留域写进节点，原图始终是唯一数据源，绝不覆盖、绝不产生中间文件。</p>
+        <h3><span class="t-zh">原图永不被改写</span><span class="t-en">Originals never rewritten</span></h3>
+        <p><span class="t-zh">缩放、旋转、裁剪只把比例、角度、保留域写进节点，原图始终是唯一数据源，绝不覆盖、绝不产生中间文件。</span><span class="t-en">Scale, rotate and crop only write ratio, angle and crop region into the node — the original file remains the single source of truth, never overwritten, no intermediate files.</span></p>
       </div>
       <div class="card" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <h3>完全离线</h3>
-        <p>纯本地运行，无任何网络请求；数据全留在本机，不上传、不依赖云端，断网也能照常开工。</p>
+        <h3><span class="t-zh">完全离线</span><span class="t-en">Fully offline</span></h3>
+        <p><span class="t-zh">纯本地运行，无任何网络请求；数据全留在本机，不上传、不依赖云端，断网也能照常开工。</span><span class="t-en">Runs purely locally with zero network requests; all data stays on your machine — no uploads, no cloud, works even offline.</span></p>
       </div>
       <div class="card" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
-        <h3>多媒体混排</h3>
-        <p>图片、文字、音频、视频节点同处一画布，自由拖拽、框选、分层；素材随取随用，思路不断档。</p>
+        <h3><span class="t-zh">多媒体混排</span><span class="t-en">Multimedia mixing</span></h3>
+        <p><span class="t-zh">图片、文字、音频、视频节点同处一画布，自由拖拽、框选、分层；素材随取随用，思路不断档。</span><span class="t-en">Image, text, audio and video nodes share one canvas — drag, marquee-select and layer freely; materials at hand, ideas uninterrupted.</span></p>
       </div>
     </div>
   </div>
@@ -250,17 +283,17 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="sec-head" data-reveal>
       <div class="eyebrow">STUDIO</div>
-      <h2>不止收纳，还能出片</h2>
-      <p>内置多轨时间线剪辑器与全库资产面板——画布是素材的家，时间线是成片的路。</p>
+      <h2><span class="t-zh">不止收纳，还能出片</span><span class="t-en">Not just storage — produce videos too</span></h2>
+      <p><span class="t-zh">内置多轨时间线剪辑器与全库资产面板——画布是素材的家，时间线是成片的路。</span><span class="t-en">A built-in multi-track timeline editor and a library-wide asset panel — the canvas is home to your materials, the timeline is the road to the final cut.</span></p>
     </div>
     <div class="grid2">
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></svg></div>
-        <div><h3>多轨时间线剪辑</h3><p>视频轨 + 最多 5 条音频轨，片段拖动重排、按帧裁剪入出点、播放头实时预览；剪辑结果写回画布节点，导出全程本地完成。</p></div>
+        <div><h3><span class="t-zh">多轨时间线剪辑</span><span class="t-en">Multi-track timeline editing</span></h3><p><span class="t-zh">视频轨 + 最多 5 条音频轨，片段拖动重排、按帧裁剪入出点、播放头实时预览；剪辑结果写回画布节点，导出全程本地完成。</span><span class="t-en">One video track plus up to 5 audio tracks — drag to rearrange, trim in/out points frame by frame, live playhead preview; edits write back to canvas nodes and exports run fully locally.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
-        <div><h3>资产库</h3><p>自动汇集项目各级 <code>.assets</code> 全部素材（含未被画布引用的），面包屑目录 + 缩略图卡片浏览，双击即可上画布，子目录自由整理。</p></div>
+        <div><h3><span class="t-zh">资产库</span><span class="t-en">Asset library</span></h3><p><span class="t-zh">自动汇集项目各级 <code>.assets</code> 全部素材（含未被画布引用的），面包屑目录 + 缩略图卡片浏览，双击即可上画布，子目录自由整理。</span><span class="t-en">Automatically collects every asset in all project <code>.assets</code> folders (even ones not referenced by the canvas), browsed via breadcrumb folders and thumbnail cards — double-click to place on canvas, organize subfolders freely.</span></p></div>
       </div>
     </div>
   </div>
@@ -270,57 +303,57 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="sec-head" data-reveal>
       <div class="eyebrow">FEATURES</div>
-      <h2>功能清单</h2>
-      <p>从素材归集到导出分享，全部在本地完成，不需要账号、不需要联网。</p>
+      <h2><span class="t-zh">功能清单</span><span class="t-en">Feature list</span></h2>
+      <p><span class="t-zh">从素材归集到导出分享，全部在本地完成，不需要账号、不需要联网。</span><span class="t-en">From gathering assets to export and sharing, everything runs locally — no account, no internet.</span></p>
     </div>
     <div class="grid2">
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
-        <div><h3>素材自动归集</h3><p>加入画布的图片一律复制进项目同级 <code>.assets</code> 目录，源文件移动或删除都不影响画布；只记相对路径，整个文件夹搬走也不丢图。</p></div>
+        <div><h3><span class="t-zh">素材自动归集</span><span class="t-en">Auto asset collection</span></h3><p><span class="t-zh">加入画布的图片一律复制进项目同级 <code>.assets</code> 目录，源文件移动或删除都不影响画布；只记相对路径，整个文件夹搬走也不丢图。</span><span class="t-en">Images added to the canvas are copied into the project <code>.assets</code> folder — moving or deleting sources never breaks the canvas; only relative paths are stored, so whole folders can move safely.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3l-6 6m0 0V4m0 5h5"/><path d="M3 21l6-6m0 0v5m0-5H4"/></svg></div>
-        <div><h3>缩放·旋转·裁剪只记元数据</h3><p>Resize 只改节点尺寸与比例，旋转只记角度，裁剪只记保留域——三步都不碰原图文件，可随时撤销/重做。</p></div>
+        <div><h3><span class="t-zh">缩放·旋转·裁剪只记元数据</span><span class="t-en">Zoom · rotate · crop, metadata-only</span></h3><p><span class="t-zh">Resize 只改节点尺寸与比例，旋转只记角度，裁剪只记保留域——三步都不碰原图文件，可随时撤销/重做。</span><span class="t-en">Resize changes node size and ratio, rotation stores an angle, cropping stores a region — none of them touch the original file, all undoable/redoable anytime.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17v-6h-6"/><path d="M3 13a9 9 0 0 1 15-6.7M21 11a9 9 0 0 1-15 6.7"/></svg></div>
-        <div><h3>撤销 / 重做</h3><p>所有编辑操作统一封装为可撤销命令，移动、复制、缩放、删除全覆盖，操作随时可回滚。</p></div>
+        <div><h3><span class="t-zh">撤销 / 重做</span><span class="t-en">Undo / redo</span></h3><p><span class="t-zh">所有编辑操作统一封装为可撤销命令，移动、复制、缩放、删除全覆盖，操作随时可回滚。</span><span class="t-en">Every edit is wrapped as an undoable command — move, copy, scale and delete are all covered and reversible anytime.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h6"/></svg></div>
-        <div><h3>框选多选与图层</h3><p>拖拽拉框批量选中节点，整体移动；置顶/置底/上下一层调整遮挡关系，重叠画面井然有序。</p></div>
+        <div><h3><span class="t-zh">框选多选与图层</span><span class="t-en">Marquee select &amp; layers</span></h3><p><span class="t-zh">拖拽拉框批量选中节点，整体移动；置顶/置底/上下一层调整遮挡关系，重叠画面井然有序。</span><span class="t-en">Drag a box to select and move nodes together; bring to front/back or nudge a layer to keep overlapping compositions tidy.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
-        <div><h3>外部编辑自动刷新</h3><p>在 Photoshop / GIMP 里改了原图，画布通过文件修改时间监听自动重新解码刷新，无需手动重开。</p></div>
+        <div><h3><span class="t-zh">外部编辑自动刷新</span><span class="t-en">Auto-refresh on external edits</span></h3><p><span class="t-zh">在 Photoshop / GIMP 里改了原图，画布通过文件修改时间监听自动重新解码刷新，无需手动重开。</span><span class="t-en">Edited the original in Photoshop / GIMP? The canvas watches file modification times and re-decodes automatically — no manual reload.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
-        <div><h3>导出 ZIP 项目包</h3><p>一键打包 <code>.canvas</code> 与全部引用素材为 ZIP，解压即是可直接打开的项目文件夹，备份分享两不误。</p></div>
+        <div><h3><span class="t-zh">导出 ZIP 项目包</span><span class="t-en">Export ZIP project</span></h3><p><span class="t-zh">一键打包 <code>.canvas</code> 与全部引用素材为 ZIP，解压即是可直接打开的项目文件夹，备份分享两不误。</span><span class="t-en">One click packs the <code>.canvas</code> file and all referenced assets into a ZIP — unzip it and you have a ready-to-open project folder, great for backup and sharing.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
-        <div><h3>导出单图</h3><p>选中单张图片即可导出 PNG / JPEG / WebP，导出内容含裁剪与旋转结果，原图不动。</p></div>
+        <div><h3><span class="t-zh">导出单图</span><span class="t-en">Export single image</span></h3><p><span class="t-zh">选中单张图片即可导出 PNG / JPEG / WebP，导出内容含裁剪与旋转结果，原图不动。</span><span class="t-en">Select any image to export as PNG / JPEG / WebP, including crop and rotation results — the original stays untouched.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></div>
-        <div><h3>明暗双主题 · 中英双语</h3><p>界面内置明亮 / 暗黑两套主题，一键切换；中文 / English 文案随界面语言独立设置。</p></div>
+        <div><h3><span class="t-zh">明暗双主题 · 中英双语</span><span class="t-en">Light &amp; dark themes · bilingual UI</span></h3><p><span class="t-zh">界面内置明亮 / 暗黑两套主题，一键切换；中文 / English 文案随界面语言独立设置。</span><span class="t-en">Built-in light / dark themes with one-click switching; Chinese / English interface text, set independently.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
-        <div><h3>容错与缺失占位</h3><p>图片被外部删除时显示占位框与路径提示，程序不崩溃；打开画布时自动校验格式版本与素材完整性。</p></div>
+        <div><h3><span class="t-zh">容错与缺失占位</span><span class="t-en">Fault tolerance &amp; placeholders</span></h3><p><span class="t-zh">图片被外部删除时显示占位框与路径提示，程序不崩溃；打开画布时自动校验格式版本与素材完整性。</span><span class="t-en">Deleted externally? A placeholder with the path shows instead — no crash; opening a canvas validates format version and asset integrity automatically.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
-        <div><h3>纯文本画布文件</h3><p><code>.canvas</code> 是纯文本 JSON，只存节点属性与视口，不含图片二进制；支持外部脚本批量解析与处理。</p></div>
+        <div><h3><span class="t-zh">纯文本画布文件</span><span class="t-en">Plain-text canvas files</span></h3><p><span class="t-zh"><code>.canvas</code> 是纯文本 JSON，只存节点属性与视口，不含图片二进制；支持外部脚本批量解析与处理。</span><span class="t-en"><code>.canvas</code> is plain-text JSON holding only node properties and viewport — no binary image data; easy to parse and process with scripts.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg></div>
-        <div><h3>语音合成与识别</h3><p>内置 TTS / ASR 面板，接入你自己的本地语音服务即可文字转语音、语音识别；配音素材就地生成，无需第三方。</p></div>
+        <div><h3><span class="t-zh">语音合成与识别</span><span class="t-en">Speech synthesis &amp; recognition</span></h3><p><span class="t-zh">内置 TTS / ASR 面板，接入你自己的本地语音服务即可文字转语音、语音识别；配音素材就地生成，无需第三方。</span><span class="t-en">Built-in TTS / ASR panels connect to your own local speech services for text-to-speech and recognition; voiceover assets are generated in place — no third parties.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
-        <div><h3>一键加水印</h3><p>浮动工具栏一键给图片加水印，走本地 ffmpeg 处理，只记元数据不动原图。</p></div>
+        <div><h3><span class="t-zh">一键加水印</span><span class="t-en">One-click watermark</span></h3><p><span class="t-zh">浮动工具栏一键给图片加水印，走本地 ffmpeg 处理，只记元数据不动原图。</span><span class="t-en">Add watermarks from the floating toolbar in one click, processed via local ffmpeg — metadata-only, originals untouched.</span></p></div>
       </div>
     </div>
   </div>
@@ -330,24 +363,24 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="sec-head center" data-reveal>
       <div class="eyebrow">AI ENHANCE</div>
-      <h2>本地 AI 增强，模型在你自己机器上跑</h2>
-      <p>AI 生图、图编辑、去背景、扩图、变清晰、图分层——接入你自己的本地模型即可调用，素材不必离开本机。</p>
+      <h2><span class="t-zh">本地 AI 增强，模型在你自己机器上跑</span><span class="t-en">Local AI enhancement — models run on your own machine</span></h2>
+      <p><span class="t-zh">AI 生图、图编辑、去背景、扩图、变清晰、图分层——接入你自己的本地模型即可调用，素材不必离开本机。</span><span class="t-en">Image generation, editing, background removal, outpainting, upscaling and layer splitting — plug in your own local models and go, without assets leaving your machine.</span></p>
     </div>
     <div class="ai-grid">
       <figure class="ai-card" data-reveal>
         <img src="扩图.png" alt="扩图：把图片向外扩展生成新内容" loading="lazy" />
-        <figcaption class="ai-cap"><h3>扩图（Outpaint）</h3><p>选一片区域向外延展，本地模型补全内容，构图想大就大。</p></figcaption>
+        <figcaption class="ai-cap"><h3><span class="t-zh">扩图（Outpaint）</span><span class="t-en">Outpainting</span></h3><p><span class="t-zh">选一片区域向外延展，本地模型补全内容，构图想大就大。</span><span class="t-en">Select a region and extend outward — the local model fills in new content, so compositions can grow as big as you like.</span></p></figcaption>
       </figure>
       <figure class="ai-card" data-reveal>
         <img src="局部消除.png" alt="局部消除：去除图中局部内容并补全" loading="lazy" />
-        <figcaption class="ai-cap"><h3>图编辑（局部消除）</h3><p>一句话改图：局部消除、去背景、变清晰一键直达，生成结果自动落成画布新节点。</p></figcaption>
+        <figcaption class="ai-cap"><h3><span class="t-zh">图编辑（局部消除）</span><span class="t-en">Image editing (inpainting)</span></h3><p><span class="t-zh">一句话改图：局部消除、去背景、变清晰一键直达，生成结果自动落成画布新节点。</span><span class="t-en">Edit with a sentence: erase regions, remove backgrounds and sharpen in one click — results land as new canvas nodes automatically.</span></p></figcaption>
       </figure>
       <figure class="ai-card" data-reveal>
         <img src="生成图片.png" alt="文生图：输入文字生成图片" loading="lazy" />
-        <figcaption class="ai-cap"><h3>文生图（Text-to-Image）</h3><p>空白处输入一句话直接生成图片，自动落地到素材文件夹并生成节点。</p></figcaption>
+        <figcaption class="ai-cap"><h3><span class="t-zh">文生图（Text-to-Image）</span><span class="t-en">Text-to-Image</span></h3><p><span class="t-zh">空白处输入一句话直接生成图片，自动落地到素材文件夹并生成节点。</span><span class="t-en">Type a sentence on empty canvas space to generate an image — saved to the assets folder and placed as a node automatically.</span></p></figcaption>
       </figure>
     </div>
-    <p class="ai-note" data-reveal>AI 增强走你本机配置的模型服务（如本机 Stable Diffusion 类服务），<b>图像不出本机</b>；AI 与语音能力需有效授权，画布本身的全部离线编辑能力不受影响。</p>
+    <p class="ai-note" data-reveal><span class="t-zh">AI 增强走你本机配置的模型服务（如本机 Stable Diffusion 类服务），<b>图像不出本机</b>；AI 与语音能力需有效授权，画布本身的全部离线编辑能力不受影响。</span><span class="t-en">AI enhancement uses the model services configured on your machine (e.g. a local Stable Diffusion service) — <b>images never leave your machine</b>; AI and speech features need a valid license, while all offline editing in the canvas is unaffected.</span></p>
   </div>
 </section>
 
@@ -355,19 +388,19 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="sec-head center" data-reveal>
       <div class="eyebrow">LOCAL-FIRST</div>
-      <h2>数据是你的，也只属于你</h2>
-      <p>本地存储是底线——画布文件、素材、配置全在本地，没有服务器在背后收走任何东西。</p>
+      <h2><span class="t-zh">数据是你的，也只属于你</span><span class="t-en">Your data belongs to you — and only you</span></h2>
+      <p><span class="t-zh">本地存储是底线——画布文件、素材、配置全在本地，没有服务器在背后收走任何东西。</span><span class="t-en">Local storage is the bottom line — canvas files, assets and configuration all stay local, with no server quietly collecting anything.</span></p>
     </div>
     <div class="privacy" data-reveal>
       <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7Z"/><polyline points="9 12 11 14 15 10"/></svg></div>
       <div>
-        <h3>完全离线，创作是两个人的事</h3>
-        <p>InfCanvas 是纯本地桌面程序，运行时不发起任何网络请求；画布文件与素材都留在你自己的文件夹里。要接 AI 增强时，也只向你配置的本地模型服务发送当前这张图，不会上传到任何第三方。</p>
+        <h3><span class="t-zh">完全离线，创作是两个人的事</span><span class="t-en">Fully offline — creation stays between you and your machine</span></h3>
+        <p><span class="t-zh">InfCanvas 是纯本地桌面程序，运行时不发起任何网络请求；画布文件与素材都留在你自己的文件夹里。要接 AI 增强时，也只向你配置的本地模型服务发送当前这张图，不会上传到任何第三方。</span><span class="t-en">InfCanvas is a purely local desktop app that makes no network requests at runtime; canvas files and assets stay in your own folders. When AI enhancement is on, only the current image is sent to your configured local model service — never to any third party.</span></p>
         <div class="pills">
-          <span class="pill">数据仅存本地</span>
-          <span class="pill">无网络请求</span>
-          <span class="pill">无账号体系</span>
-          <span class="pill">单机离线可用</span>
+          <span class="pill"><span class="t-zh">数据仅存本地</span><span class="t-en">Local-only storage</span></span>
+          <span class="pill"><span class="t-zh">无网络请求</span><span class="t-en">No network requests</span></span>
+          <span class="pill"><span class="t-zh">无账号体系</span><span class="t-en">No accounts</span></span>
+          <span class="pill"><span class="t-zh">单机离线可用</span><span class="t-en">Works offline</span></span>
         </div>
       </div>
     </div>
@@ -377,15 +410,15 @@ img{display:block;max-width:100%}
 <section class="section" id="free">
   <div class="container">
     <div class="free" data-reveal>
-      <span class="free-badge">买断价 ￥399</span>
-      <h2>买断价 ￥399，<span class="hl">开箱即用</span></h2>
-      <p>无限画布的全部能力——画布混排、多轨时间线剪辑、资产库、AI 生图与图编辑分层、缩放旋转裁剪、导出分享——买断价 ￥399，本地离线，数据不出本机。下载即用，无需注册。</p>
+      <span class="free-badge"><span class="t-zh">买断价 ￥399</span><span class="t-en">￥399 one-time</span></span>
+      <h2><span class="t-zh">买断价 ￥399，<span class="hl">开箱即用</span></span><span class="t-en">￥399 one-time, <span class="hl">ready out of the box</span></span></h2>
+      <p><span class="t-zh">无限画布的全部能力——画布混排、多轨时间线剪辑、资产库、AI 生图与图编辑分层、缩放旋转裁剪、导出分享——买断价 ￥399，本地离线，数据不出本机。下载即用，无需注册。</span><span class="t-en">All of InfCanvas — canvas mixing, multi-track timeline editing, asset library, AI image generation and editing/layer splitting, zoom/rotate/crop, export and sharing — for ￥399 one-time, local and offline, data never leaves your machine. Download and use, no registration.</span></p>
       <div class="cta">
         <a class="btn btn-primary" href="https://cd-ii.com/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          前往控制台购买
+          <span class="t-zh">前往控制台购买</span><span class="t-en">Buy from the console</span>
         </a>
-        <a class="btn btn-ghost" href="mailto:contact@cd-ii.com">联系我们</a>
+        <a class="btn btn-ghost" href="mailto:contact@cd-ii.com"><span class="t-zh">联系我们</span><span class="t-en">Contact us</span></a>
       </div>
     </div>
   </div>
@@ -395,12 +428,12 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="contact" data-reveal>
       <div>
-        <h3>联系我</h3>
-        <p>功能建议、问题反馈或想聊聊本地离线工具，都欢迎来信。</p>
+        <h3><span class="t-zh">联系我</span><span class="t-en">Contact me</span></h3>
+        <p><span class="t-zh">功能建议、问题反馈或想聊聊本地离线工具，都欢迎来信。</span><span class="t-en">Feature ideas, bug reports or a chat about local offline tools — all welcome.</span></p>
         <a class="contact-mail" href="mailto:contact@cd-ii.com">contact@cd-ii.com</a>
       </div>
       <div class="cta" style="margin-top:0">
-        <a class="btn btn-ghost" href="mailto:contact@cd-ii.com">发送邮件</a>
+        <a class="btn btn-ghost" href="mailto:contact@cd-ii.com"><span class="t-zh">发送邮件</span><span class="t-en">Send email</span></a>
       </div>
     </div>
   </div>
@@ -408,7 +441,7 @@ img{display:block;max-width:100%}
 
 <footer class="footer">
   <div class="container footer-inner">
-    <div>无限画布 InfCanvas · 本地优先的离线画布编辑器 · Windows</div>
+    <div><span class="t-zh">无限画布 InfCanvas · 本地优先的离线画布编辑器 · Windows</span><span class="t-en">InfCanvas · The local-first offline canvas editor · Windows</span></div>
     <div><a href="https://cd-ii.com/" target="_blank" rel="noopener">cd-ii.com</a> · <a href="mailto:contact@cd-ii.com">contact@cd-ii.com</a></div>
   </div>
 </footer>
@@ -423,6 +456,26 @@ img{display:block;max-width:100%}
     entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('shown');io.unobserve(en.target)}});
   },{threshold:0.12});
   els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('lang-switch');
+  function isEn() { return document.documentElement.classList.contains('lang-en'); }
+  function apply() {
+    var en = isEn();
+    document.documentElement.lang = en ? 'en' : 'zh-CN';
+    document.title = en ? 'InfCanvas — The Local-First Offline Canvas Editor' : '无限画布 InfCanvas — 本地优先的离线画布编辑器';
+  }
+  apply();
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var en = !isEn();
+      document.documentElement.classList.toggle('lang-en', en);
+      try { localStorage.setItem('site-lang', en ? 'en' : 'zh'); } catch (e) {}
+      apply();
+    });
+  }
 })();
 </script>
 </body>

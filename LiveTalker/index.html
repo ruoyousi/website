@@ -6,6 +6,21 @@
 <title>口播数字人 LiveTalker — 本地生成的口播视频工作台</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml" />
 <meta name="description" content="口播数字人 LiveTalker：一张照片加一段录音，本地生成口播视频的 Windows 桌面工作台。三种生成引擎适配照片口播、视频换口型、生动口播；批量任务、实时进度、随停随取；完全离线，数据不出本机。免费试用，￥299 一次买断。" />
+<script>
+/* Language bootstrap: run before first paint. Saved choice > browser language. */
+(function () {
+  var lang = 'zh';
+  try {
+    var saved = localStorage.getItem('site-lang');
+    if (saved === 'zh' || saved === 'en') { lang = saved; }
+    else if (navigator.language && !/^zh/i.test(navigator.language)) { lang = 'en'; }
+  } catch (e) {}
+  if (lang === 'en') {
+    document.documentElement.classList.add('lang-en');
+    document.documentElement.lang = 'en';
+  }
+})();
+</script>
 <style>
 :root{
   --bg:#f5f9ff; --surface:#ffffff; --surface2:#eef5ff;
@@ -139,6 +154,20 @@ img{display:block;max-width:100%}
 .contact-mail{display:inline-block;margin-top:16px;color:var(--brand);font-size:16px;font-weight:600;border-bottom:1px dashed var(--brand);padding-bottom:2px}
 .contact-mail:hover{opacity:.85}
 .contact .cta{margin-top:0}
+/* ---------- i18n toggle ---------- */
+html:not(.lang-en) .t-en{display:none}
+html.lang-en .t-zh{display:none}
+.lang-switch{
+  display:inline-flex;align-items:center;gap:7px;flex:none;
+  padding:7px 13px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface);color:var(--dim);font-size:13px;font-weight:600;
+  cursor:pointer;transition:color .2s,border-color .2s,transform .15s;
+  font-family:inherit;
+}
+.lang-switch:hover{color:var(--brand);border-color:var(--brand)}
+.lang-switch:active{transform:scale(.97)}
+.lang-switch svg{width:14px;height:14px;opacity:.7}
+
 /* footer */
 .footer{border-top:1px solid var(--border);padding:34px 0;color:var(--faint);font-size:13px}
 .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -177,16 +206,20 @@ img{display:block;max-width:100%}
   <div class="container nav-inner">
     <a class="brand" href="#top">
       <img class="logo" src="logo.svg" alt="LiveTalker" />
-      <span>口播数字人 LiveTalker <span class="en">本地生成的口播视频工作台</span></span>
+      <span>口播数字人 LiveTalker <span class="en"><span class="t-zh">本地生成的口播视频工作台</span><span class="t-en">The local talking-head video workstation</span></span></span>
     </a>
     <div class="nav-links">
-      <a href="#core">核心能力</a>
-      <a href="#engines">三种引擎</a>
-      <a href="#features">功能清单</a>
-      <a href="#local">本地优先</a>
-      <a href="#pricing">版本与定价</a>
-      <a href="#contact">联系</a>
+      <a href="#core"><span class="t-zh">核心能力</span><span class="t-en">Core</span></a>
+      <a href="#engines"><span class="t-zh">三种引擎</span><span class="t-en">Engines</span></a>
+      <a href="#features"><span class="t-zh">功能清单</span><span class="t-en">Features</span></a>
+      <a href="#local"><span class="t-zh">本地优先</span><span class="t-en">Local-First</span></a>
+      <a href="#pricing"><span class="t-zh">版本与定价</span><span class="t-en">Pricing</span></a>
+      <a href="#contact"><span class="t-zh">联系</span><span class="t-en">Contact</span></a>
     </div>
+    <button id="lang-switch" class="lang-switch" type="button" aria-label="Switch language">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9z"/></svg>
+      <span class="t-zh">EN</span><span class="t-en">中文</span>
+    </button>
   </div>
 </nav>
 
@@ -194,8 +227,8 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="sec-head center" data-reveal>
       <div class="eyebrow">PRODUCT</div>
-      <h2>照片、声音、任务队列，一站完成</h2>
-      <p>资产库集中管理素材，三种生成引擎互相独立，批量任务排队出片，生成结果自动归档。</p>
+      <h2><span class="t-zh">照片、声音、任务队列，一站完成</span><span class="t-en">Photos, voices, task queues — all in one place</span></h2>
+      <p><span class="t-zh">资产库集中管理素材，三种生成引擎互相独立，批量任务排队出片，生成结果自动归档。</span><span class="t-en">An asset library keeps materials organized, three independent generation engines, batch tasks queue up and finished videos archive automatically.</span></p>
     </div>
     <div class="prod-shot" data-reveal>
       <div class="shot-clean">
@@ -209,15 +242,15 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="hero-grid">
       <div>
-        <h1>让照片里的<br /><span class="hl">人，开口说话</span></h1>
-        <p class="lead">一张人物照片，一段录音，<b>本地生成口播视频</b>。新闻播报、产品介绍、课程讲解，不用出镜、不用棚拍，素材和成片都留在你自己的电脑上。</p>
-        <p class="tagline">三种生成引擎适配不同素材与场景；批量任务、实时进度、随停随取；全程离线，数据不出本机。</p>
+        <h1><span class="t-zh">让照片里的<br /><span class="hl">人，开口说话</span></span><span class="t-en">Make the person in a photo<br /><span class="hl">start talking</span></span></h1>
+        <p class="lead"><span class="t-zh">一张人物照片，一段录音，<b>本地生成口播视频</b>。新闻播报、产品介绍、课程讲解，不用出镜、不用棚拍，素材和成片都留在你自己的电脑上。</span><span class="t-en">One photo, one recording — <b>talking-head videos generated locally</b>. News delivery, product intros, course narration — no studio, no on-camera time; assets and results stay on your own computer.</span></p>
+        <p class="tagline"><span class="t-zh">三种生成引擎适配不同素材与场景；批量任务、实时进度、随停随取；全程离线，数据不出本机。</span><span class="t-en">Three generation engines fit different materials and scenes; batch tasks, live progress, pause anytime; fully offline, data stays on your machine.</span></p>
         <div class="cta">
           <a class="btn btn-primary" href="mailto:contact@cd-ii.com?subject=%E7%94%B3%E8%AF%B7%20LiveTalker%20%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8&amp;body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%20LiveTalker%20%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8%E7%89%88%EF%BC%88Windows%EF%BC%89%E3%80%82">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            申请免费试用
+            <span class="t-zh">申请免费试用</span><span class="t-en">Request free trial</span>
           </a>
-          <a class="btn btn-ghost" href="#core">了解核心能力</a>
+          <a class="btn btn-ghost" href="#core"><span class="t-zh">了解核心能力</span><span class="t-en">Explore core capabilities</span></a>
         </div>
       </div>
       <div class="mock" data-reveal>
@@ -227,7 +260,7 @@ img{display:block;max-width:100%}
         </div>
         <video controls preload="metadata" playsinline>
           <source src="intro.mp4" type="video/mp4" />
-          您的浏览器不支持视频播放，请升级后重试。
+          <span class="t-zh">您的浏览器不支持视频播放，请升级后重试。</span><span class="t-en">Your browser does not support video playback.</span>
         </video>
       </div>
     </div>
@@ -238,29 +271,29 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="sec-head" data-reveal>
       <div class="eyebrow">CORE</div>
-      <h2>四件核心的事，做到极致</h2>
-      <p>不堆功能，只把「一张照片、一段声音，稳定出一条口播视频」这件事做完整。</p>
+      <h2><span class="t-zh">四件核心的事，做到极致</span><span class="t-en">Four core things, done to perfection</span></h2>
+      <p><span class="t-zh">不堆功能，只把「一张照片、一段声音，稳定出一条口播视频」这件事做完整。</span><span class="t-en">No feature bloat — just a complete answer to turning one photo and one recording into a reliable talking-head video.</span></p>
     </div>
     <div class="grid4">
       <div class="card" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M5 19c1.5-3 3.5-4 4-4s2.5 1 4 4"/><path d="M14 10h5M14 13h3"/></svg></div>
-        <h3>照片 + 声音 = 视频</h3>
-        <p>选一张人物照片、配一段驱动录音，一条口播视频直接生成；横版竖版都支持，适配口播与短视频场景。</p>
+        <h3><span class="t-zh">照片 + 声音 = 视频</span><span class="t-en">Photo + voice = video</span></h3>
+        <p><span class="t-zh">选一张人物照片、配一段驱动录音，一条口播视频直接生成；横版竖版都支持，适配口播与短视频场景。</span><span class="t-en">Pick a photo, add a driving recording, and a talking-head video comes out directly; landscape and portrait both supported for narration and short-video scenes.</span></p>
       </div>
       <div class="card" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="7" height="16" rx="2"/><rect x="15" y="4" width="7" height="16" rx="2"/><path d="M9.5 12h5"/><path d="m13 9.5 2.5 2.5-2.5 2.5"/></svg></div>
-        <h3>三种生成引擎</h3>
-        <p>照片口播、视频换口型、生动口播三条管线互相独立，按素材与效果自由选择，参数互不串扰。</p>
+        <h3><span class="t-zh">三种生成引擎</span><span class="t-en">Three generation engines</span></h3>
+        <p><span class="t-zh">照片口播、视频换口型、生动口播三条管线互相独立，按素材与效果自由选择，参数互不串扰。</span><span class="t-en">Photo talking-heads, video lip-sync and expressive delivery run as independent pipelines — choose freely by material and effect, with parameters kept separate.</span></p>
       </div>
       <div class="card" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="7" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg></div>
-        <h3>批量任务队列</h3>
-        <p>多任务排队自动出片，实时进度与输出日志全程可见；生成中随时停止，不想要的记录一键删除。</p>
+        <h3><span class="t-zh">批量任务队列</span><span class="t-en">Batch task queue</span></h3>
+        <p><span class="t-zh">多任务排队自动出片，实时进度与输出日志全程可见；生成中随时停止，不想要的记录一键删除。</span><span class="t-en">Queue multiple tasks to render automatically, with live progress and logs throughout; stop anytime mid-generation, delete unwanted records in one click.</span></p>
       </div>
       <div class="card" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
-        <h3>完全离线</h3>
-        <p>推理与素材全在本机，不连接任何外部服务器；人像、声音、成片不出电脑，断网照常用。</p>
+        <h3><span class="t-zh">完全离线</span><span class="t-en">Fully offline</span></h3>
+        <p><span class="t-zh">推理与素材全在本机，不连接任何外部服务器；人像、声音、成片不出电脑，断网照常用。</span><span class="t-en">Inference and assets run entirely on your machine with no external servers; faces, voices and finished videos never leave your computer — works offline.</span></p>
       </div>
     </div>
   </div>
@@ -270,27 +303,27 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="sec-head center" data-reveal>
       <div class="eyebrow">ENGINES</div>
-      <h2>三种生成引擎，按素材选管线</h2>
-      <p>同一个工作台里的三条独立管线，参数各自保存，切页签互不串扰。</p>
+      <h2><span class="t-zh">三种生成引擎，按素材选管线</span><span class="t-en">Three engines — pick the pipeline that fits your material</span></h2>
+      <p><span class="t-zh">同一个工作台里的三条独立管线，参数各自保存，切页签互不串扰。</span><span class="t-en">Three independent pipelines in one workstation, each with its own saved parameters — switching tabs never mixes settings.</span></p>
     </div>
     <div class="eng-grid">
       <div class="eng-card" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M5 19c1.5-3 3-4 3.5-4s2 1 3.5 4"/><path d="M14 10h5M14 13.5h3"/></svg></div>
-        <h3>照片口播</h3>
-        <p>单张人物照片生成完整口播视频，从面部特写到全身景别都支持；眨眼方式可选不眨眼、随机或固定间隔。</p>
-        <span class="tag">适合新闻播报 · 讲解视频</span>
+        <h3><span class="t-zh">照片口播</span><span class="t-en">Photo talking-head</span></h3>
+        <p><span class="t-zh">单张人物照片生成完整口播视频，从面部特写到全身景别都支持；眨眼方式可选不眨眼、随机或固定间隔。</span><span class="t-en">Generate a full talking-head video from a single photo — close-ups to full-body shots supported; blinking can be off, random or fixed-interval.</span></p>
+        <span class="tag"><span class="t-zh">适合新闻播报 · 讲解视频</span><span class="t-en">For news delivery &amp; explainers</span></span>
       </div>
       <div class="eng-card" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="16" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg></div>
-        <h3>视频换口型</h3>
-        <p>给一段人物视频或一张照片换上录音对应的口型，音画精准同步；支持底图逐帧驱动，长片同样稳定。</p>
-        <span class="tag">适合配音翻译 · 二次创作</span>
+        <h3><span class="t-zh">视频换口型</span><span class="t-en">Video lip-sync</span></h3>
+        <p><span class="t-zh">给一段人物视频或一张照片换上录音对应的口型，音画精准同步；支持底图逐帧驱动，长片同样稳定。</span><span class="t-en">Give a person video or a photo lip movements matching the recording, precisely synced; frame-by-frame driving keeps long videos stable.</span></p>
+        <span class="tag"><span class="t-zh">适合配音翻译 · 二次创作</span><span class="t-en">For dubbing &amp; re-creation</span></span>
       </div>
       <div class="eng-card" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 5V3M12 21v-2M5 12H3M21 12h-2"/><path d="M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></div>
-        <h3>生动口播</h3>
-        <p>表情与头部姿态更自然的口播生成，配合智能插帧让画面更顺滑；语速、情绪等参数都可调。</p>
-        <span class="tag">适合口播博主 · 虚拟主播</span>
+        <h3><span class="t-zh">生动口播</span><span class="t-en">Expressive delivery</span></h3>
+        <p><span class="t-zh">表情与头部姿态更自然的口播生成，配合智能插帧让画面更顺滑；语速、情绪等参数都可调。</span><span class="t-en">More natural expressions and head poses, smoothed with smart frame interpolation; speech rate, emotion and more are adjustable.</span></p>
+        <span class="tag"><span class="t-zh">适合口播博主 · 虚拟主播</span><span class="t-en">For creators &amp; VTubers</span></span>
       </div>
     </div>
   </div>
@@ -300,41 +333,41 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="sec-head" data-reveal>
       <div class="eyebrow">FEATURES</div>
-      <h2>功能清单</h2>
-      <p>从素材管理到成片归档，全部在本地完成，不需要账号、不需要联网。</p>
+      <h2><span class="t-zh">功能清单</span><span class="t-en">Feature list</span></h2>
+      <p><span class="t-zh">从素材管理到成片归档，全部在本地完成，不需要账号、不需要联网。</span><span class="t-en">From asset management to archiving finished videos, everything runs locally — no account, no internet.</span></p>
     </div>
     <div class="grid2">
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
-        <div><h3>资产库统一管理</h3><p>人物图片、驱动音频、参考视频、人物资产四类素材集中收纳；支持拖文件进窗口、按类型过滤、多选与右键移入表单。</p></div>
+        <div><h3><span class="t-zh">资产库统一管理</span><span class="t-en">Unified asset library</span></h3><p><span class="t-zh">人物图片、驱动音频、参考视频、人物资产四类素材集中收纳；支持拖文件进窗口、按类型过滤、多选与右键移入表单。</span><span class="t-en">People photos, driving audio, reference videos and person assets in one place; drag files into the window, filter by type, multi-select and right-click into forms.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
-        <div><h3>批量任务队列</h3><p>多个任务排队自动生成，五类状态一目了然；生成中耗时实时跳动，完成即可播放或载入参数复用。</p></div>
+        <div><h3><span class="t-zh">批量任务队列</span><span class="t-en">Batch task queue</span></h3><p><span class="t-zh">多个任务排队自动生成，五类状态一目了然；生成中耗时实时跳动，完成即可播放或载入参数复用。</span><span class="t-en">Multiple tasks render automatically with five clear statuses; elapsed time ticks live, and finished tasks play or reload parameters instantly.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 9h8M6 12h5"/></svg></div>
-        <div><h3>实时进度与日志</h3><p>每个任务的阶段、进度、耗时与输出日志逐条呈现，一键复制日志；生成中随时停止，下一个检查点立即退出。</p></div>
+        <div><h3><span class="t-zh">实时进度与日志</span><span class="t-en">Live progress &amp; logs</span></h3><p><span class="t-zh">每个任务的阶段、进度、耗时与输出日志逐条呈现，一键复制日志；生成中随时停止，下一个检查点立即退出。</span><span class="t-en">Stage, progress, elapsed time and output logs per task, with one-click log copy; stop anytime — exits at the next checkpoint.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></div>
-        <div><h3>生成结果自动入库</h3><p>生成的视频自动进入资产库并记录所用管线，双击即可播放；历史任务参数一键载入，复用不再重填。</p></div>
+        <div><h3><span class="t-zh">生成结果自动入库</span><span class="t-en">Auto-archived results</span></h3><p><span class="t-zh">生成的视频自动进入资产库并记录所用管线，双击即可播放；历史任务参数一键载入，复用不再重填。</span><span class="t-en">Generated videos enter the asset library with their pipeline recorded — double-click to play; reload parameters of any historical task in one click.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg></div>
-        <div><h3>参数全中文说明</h3><p>所有参数都带中文标签、默认值与范围说明，核心参数直显、高级设置折叠；填错会被自动夹取到合法区间。</p></div>
+        <div><h3><span class="t-zh">参数全中文说明</span><span class="t-en">Friendly parameter labels</span></h3><p><span class="t-zh">所有参数都带中文标签、默认值与范围说明，核心参数直显、高级设置折叠；填错会被自动夹取到合法区间。</span><span class="t-en">Every parameter has a clear label, default and range; core parameters upfront, advanced settings folded — invalid values are clamped automatically.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8.5 11h5"/></svg></div>
-        <div><h3>独立预览窗口</h3><p>双击素材打开独立图片预览：滚轮缩放、拖拽平移、双击复位，分辨率、大小、格式、路径一目了然。</p></div>
+        <div><h3><span class="t-zh">独立预览窗口</span><span class="t-en">Standalone preview window</span></h3><p><span class="t-zh">双击素材打开独立图片预览：滚轮缩放、拖拽平移、双击复位，分辨率、大小、格式、路径一目了然。</span><span class="t-en">Double-click any asset for a standalone preview: wheel zoom, drag pan, double-click reset, with resolution, size, format and path at a glance.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4m0 4h.01"/></svg></div>
-        <div><h3>试用提示透明</h3><p>试用版单条录音超过 10 秒会自动取前 10 秒生成，并在任务里明确提示；不会拒绝任务，也没有隐藏限制。</p></div>
+        <div><h3><span class="t-zh">试用提示透明</span><span class="t-en">Transparent trial terms</span></h3><p><span class="t-zh">试用版单条录音超过 10 秒会自动取前 10 秒生成，并在任务里明确提示；不会拒绝任务，也没有隐藏限制。</span><span class="t-en">In the trial, recordings over 10 seconds use the first 10 seconds and say so clearly in the task; no rejected tasks, no hidden limits.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></div>
-        <div><h3>历史记录本机保存</h3><p>任务与素材清单保存在本机数据库，历史任务随时翻查；磁盘不可写时自动降级，程序不崩溃。</p></div>
+        <div><h3><span class="t-zh">历史记录本机保存</span><span class="t-en">Local history</span></h3><p><span class="t-zh">任务与素材清单保存在本机数据库，历史任务随时翻查；磁盘不可写时自动降级，程序不崩溃。</span><span class="t-en">Tasks and asset lists live in a local database — browse history anytime; graceful fallback when the disk is read-only, no crashes.</span></p></div>
       </div>
     </div>
   </div>
@@ -344,19 +377,19 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="sec-head center" data-reveal>
       <div class="eyebrow">LOCAL-FIRST</div>
-      <h2>人像和声音，不出你的电脑</h2>
-      <p>数字人生成涉及人脸与声音，这些素材的归属权必须在你自己手里。</p>
+      <h2><span class="t-zh">人像和声音，不出你的电脑</span><span class="t-en">Faces and voices never leave your computer</span></h2>
+      <p><span class="t-zh">数字人生成涉及人脸与声音，这些素材的归属权必须在你自己手里。</span><span class="t-en">Digital-human generation involves faces and voices — ownership of those materials must stay in your hands.</span></p>
     </div>
     <div class="privacy" data-reveal>
       <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7Z"/><polyline points="9 12 11 14 15 10"/></svg></div>
       <div>
-        <h3>完全离线，推理与素材都在本机</h3>
-        <p>LiveTalker 是纯本地桌面程序：人像照片、驱动录音、生成的视频全部留在你自己的文件夹里，运行时不连接任何外部服务器，无需账号体系。断网也照常出片。</p>
+        <h3><span class="t-zh">完全离线，推理与素材都在本机</span><span class="t-en">Fully offline — inference and assets stay local</span></h3>
+        <p><span class="t-zh">LiveTalker 是纯本地桌面程序：人像照片、驱动录音、生成的视频全部留在你自己的文件夹里，运行时不连接任何外部服务器，无需账号体系。断网也照常出片。</span><span class="t-en">LiveTalker is a purely local desktop app: photos, driving recordings and generated videos all stay in your own folders, with no external servers and no accounts. Renders fine even offline.</span></p>
         <div class="pills">
-          <span class="pill">数据仅存本地</span>
-          <span class="pill">无网络请求</span>
-          <span class="pill">无账号体系</span>
-          <span class="pill">断网可用</span>
+          <span class="pill"><span class="t-zh">数据仅存本地</span><span class="t-en">Local-only storage</span></span>
+          <span class="pill"><span class="t-zh">无网络请求</span><span class="t-en">No network requests</span></span>
+          <span class="pill"><span class="t-zh">无账号体系</span><span class="t-en">No accounts</span></span>
+          <span class="pill"><span class="t-zh">断网可用</span><span class="t-en">Works offline</span></span>
         </div>
       </div>
     </div>
@@ -366,38 +399,38 @@ img{display:block;max-width:100%}
 <section class="section" id="pricing">
   <div class="container">
     <div class="sec-head center" data-reveal>
-      <div class="eyebrow">版本与定价</div>
-      <h2>先免费试用，确认效果再买断</h2>
-      <p>试用版没有使用次数限制；付费解锁的是单条生成时长，一次买断，不按年订阅。</p>
+      <div class="eyebrow"><span class="t-zh">版本与定价</span><span class="t-en">Versions &amp; pricing</span></div>
+      <h2><span class="t-zh">先免费试用，确认效果再买断</span><span class="t-en">Try free first, buy once when convinced</span></h2>
+      <p><span class="t-zh">试用版没有使用次数限制；付费解锁的是单条生成时长，一次买断，不按年订阅。</span><span class="t-en">The trial has no usage-count limit; paying only unlocks per-generation length — one-time purchase, no subscription.</span></p>
     </div>
     <div class="pricing">
       <article class="plan" data-reveal>
-        <div class="name">免费试用版</div>
-        <div class="price"><b>￥0</b><span>无需许可证</span></div>
-        <p class="desc">适合先确认生成效果是否满足你的使用场景。</p>
+        <div class="name"><span class="t-zh">免费试用版</span><span class="t-en">Free trial</span></div>
+        <div class="price"><b>￥0</b><span><span class="t-zh">无需许可证</span><span class="t-en">no license needed</span></span></div>
+        <p class="desc"><span class="t-zh">适合先确认生成效果是否满足你的使用场景。</span><span class="t-en">Perfect for checking whether the output fits your use case first.</span></p>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>任务次数不限，三种引擎全部可用</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>单条驱动音频取前 10 秒生成</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>批量任务、进度日志、结果入库全功能</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>完全离线，数据不出本机</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="t-zh">任务次数不限，三种引擎全部可用</span><span class="t-en">Unlimited tasks, all three engines included</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="t-zh">单条驱动音频取前 10 秒生成</span><span class="t-en">First 10 seconds per driving audio</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="t-zh">批量任务、进度日志、结果入库全功能</span><span class="t-en">Full batch tasks, logs and archiving</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="t-zh">完全离线，数据不出本机</span><span class="t-en">Fully offline, data stays local</span></li>
         </ul>
-        <a class="btn btn-ghost" href="mailto:contact@cd-ii.com?subject=%E7%94%B3%E8%AF%B7%20LiveTalker%20%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8">申请免费试用</a>
+        <a class="btn btn-ghost" href="mailto:contact@cd-ii.com?subject=%E7%94%B3%E8%AF%B7%20LiveTalker%20%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8"><span class="t-zh">申请免费试用</span><span class="t-en">Request free trial</span></a>
       </article>
 
       <article class="plan pro" data-reveal>
-        <div class="name">完整版<span class="rec">一次买断</span></div>
-        <div class="price"><b class="grad">￥299</b><span>不按年订阅</span></div>
-        <p class="desc">为持续产出准备，单条生成时长不再受限。</p>
+        <div class="name"><span class="t-zh">完整版</span><span class="t-en">Full version</span><span class="rec"><span class="t-zh">一次买断</span><span class="t-en">One-time</span></span></div>
+        <div class="price"><b class="grad">￥299</b><span><span class="t-zh">不按年订阅</span><span class="t-en">no subscription</span></span></div>
+        <p class="desc"><span class="t-zh">为持续产出准备，单条生成时长不再受限。</span><span class="t-en">Built for ongoing production — no per-generation length limits.</span></p>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>单条音频时长不限</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>三种生成引擎全部可用</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>设备绑定的离线许可证</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>无需联网激活，不采集使用数据</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="t-zh">单条音频时长不限</span><span class="t-en">Unlimited audio length</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="t-zh">三种生成引擎全部可用</span><span class="t-en">All three generation engines</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="t-zh">设备绑定的离线许可证</span><span class="t-en">Device-bound offline license</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="t-zh">无需联网激活，不采集使用数据</span><span class="t-en">No online activation, no usage tracking</span></li>
         </ul>
-        <a class="btn btn-primary" href="mailto:contact@cd-ii.com?subject=%E8%B4%AD%E4%B9%B0%20LiveTalker%20%E5%AE%8C%E6%95%B4%E7%89%88%20%C2%A5299&amp;body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%B4%AD%E4%B9%B0%20LiveTalker%20%E5%AE%8C%E6%95%B4%E7%89%88%EF%BC%88%C2%A5299%20%E4%B8%80%E6%AC%A1%E4%B9%B0%E6%96%AD%EF%BC%89%E3%80%82">购买完整版 ￥299</a>
+        <a class="btn btn-primary" href="mailto:contact@cd-ii.com?subject=%E8%B4%AD%E4%B9%B0%20LiveTalker%20%E5%AE%8C%E6%95%B4%E7%89%88%20%C2%A5299&amp;body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%B4%AD%E4%B9%B0%20LiveTalker%20%E5%AE%8C%E6%95%B4%E7%89%88%EF%BC%88%C2%A5299%20%E4%B8%80%E6%AC%A1%E4%B9%B0%E6%96%AD%EF%BC%89%E3%80%82"><span class="t-zh">购买完整版 ￥299</span><span class="t-en">Buy full version ￥299</span></a>
       </article>
     </div>
-    <p class="pricing-note">许可证绑定设备、离线激活；试用与完整版的生成效果一致，付费只解除单条时长限制。</p>
+    <p class="pricing-note"><span class="t-zh">许可证绑定设备、离线激活；试用与完整版的生成效果一致，付费只解除单条时长限制。</span><span class="t-en">Licenses are device-bound and activate offline; trial and full versions render identically — paying only removes the per-generation length limit.</span></p>
   </div>
 </section>
 
@@ -405,17 +438,17 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="get" data-reveal>
       <div>
-        <h2>下载即用，先试后买</h2>
-        <p>填写邮件申请免费试用版或购买完整版，我们会回复下载地址与对应的离线许可证。程序在本机运行，需要一块 NVIDIA 显卡的 Windows 电脑。</p>
+        <h2><span class="t-zh">下载即用，先试后买</span><span class="t-en">Download and run — try before you buy</span></h2>
+        <p><span class="t-zh">填写邮件申请免费试用版或购买完整版，我们会回复下载地址与对应的离线许可证。程序在本机运行，需要一块 NVIDIA 显卡的 Windows 电脑。</span><span class="t-en">Email us for the free trial or to buy the full version, and we will reply with the download link and matching offline license. Runs locally on a Windows PC with an NVIDIA GPU.</span></p>
         <div class="pills">
           <span class="pill">Windows 10 / 11</span>
-          <span class="pill">需 NVIDIA 显卡</span>
-          <span class="pill">离线许可证</span>
+          <span class="pill"><span class="t-zh">需 NVIDIA 显卡</span><span class="t-en">NVIDIA GPU required</span></span>
+          <span class="pill"><span class="t-zh">离线许可证</span><span class="t-en">Offline license</span></span>
         </div>
       </div>
       <div class="get-actions">
-        <a class="btn btn-light" href="mailto:contact@cd-ii.com?subject=%E7%94%B3%E8%AF%B7%20LiveTalker%20%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8&amp;body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%20LiveTalker%20%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8%E7%89%88%EF%BC%88Windows%EF%BC%89%E3%80%82">申请免费试用</a>
-        <a class="btn btn-outline" href="mailto:contact@cd-ii.com?subject=%E8%B4%AD%E4%B9%B0%20LiveTalker%20%E5%AE%8C%E6%95%B4%E7%89%88%20%C2%A5299">购买完整版 ￥299</a>
+        <a class="btn btn-light" href="mailto:contact@cd-ii.com?subject=%E7%94%B3%E8%AF%B7%20LiveTalker%20%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8&amp;body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%20LiveTalker%20%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8%E7%89%88%EF%BC%88Windows%EF%BC%89%E3%80%82"><span class="t-zh">申请免费试用</span><span class="t-en">Request free trial</span></a>
+        <a class="btn btn-outline" href="mailto:contact@cd-ii.com?subject=%E8%B4%AD%E4%B9%B0%20LiveTalker%20%E5%AE%8C%E6%95%B4%E7%89%88%20%C2%A5299"><span class="t-zh">购买完整版 ￥299</span><span class="t-en">Buy full version ￥299</span></a>
       </div>
     </div>
   </div>
@@ -425,12 +458,12 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="contact" data-reveal>
       <div>
-        <h3>联系我</h3>
-        <p>功能建议、问题反馈或想聊聊本地数字人工具，都欢迎来信。</p>
+        <h3><span class="t-zh">联系我</span><span class="t-en">Contact me</span></h3>
+        <p><span class="t-zh">功能建议、问题反馈或想聊聊本地数字人工具，都欢迎来信。</span><span class="t-en">Feature ideas, bug reports or a chat about local digital-human tools — all welcome.</span></p>
         <a class="contact-mail" href="mailto:contact@cd-ii.com">contact@cd-ii.com</a>
       </div>
       <div class="cta" style="margin-top:0">
-        <a class="btn btn-ghost" href="mailto:contact@cd-ii.com">发送邮件</a>
+        <a class="btn btn-ghost" href="mailto:contact@cd-ii.com"><span class="t-zh">发送邮件</span><span class="t-en">Send email</span></a>
       </div>
     </div>
   </div>
@@ -438,7 +471,7 @@ img{display:block;max-width:100%}
 
 <footer class="footer">
   <div class="container footer-inner">
-    <div>口播数字人 LiveTalker · 本地生成的口播视频工作台 · Windows</div>
+    <div><span class="t-zh">口播数字人 LiveTalker · 本地生成的口播视频工作台 · Windows</span><span class="t-en">LiveTalker · The local talking-head video workstation · Windows</span></div>
     <div><a href="https://cd-ii.com/" target="_blank" rel="noopener">cd-ii.com</a> · <a href="mailto:contact@cd-ii.com">contact@cd-ii.com</a></div>
   </div>
 </footer>
@@ -453,6 +486,26 @@ img{display:block;max-width:100%}
     entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('shown');io.unobserve(en.target)}});
   },{threshold:0.12});
   els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('lang-switch');
+  function isEn() { return document.documentElement.classList.contains('lang-en'); }
+  function apply() {
+    var en = isEn();
+    document.documentElement.lang = en ? 'en' : 'zh-CN';
+    document.title = en ? 'LiveTalker — The Local Talking-Head Video Workstation' : '口播数字人 LiveTalker — 本地生成的口播视频工作台';
+  }
+  apply();
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var en = !isEn();
+      document.documentElement.classList.toggle('lang-en', en);
+      try { localStorage.setItem('site-lang', en ? 'en' : 'zh'); } catch (e) {}
+      apply();
+    });
+  }
 })();
 </script>
 </body>

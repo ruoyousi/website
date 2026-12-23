@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var s=localStorage.getItem("site-lang");var en=s?s==="en":!/^zh/i.test(navigator.language||"zh");if(en){var h=document.documentElement;h.classList.add("lang-en");h.setAttribute("lang","en")}}catch(e){}})();</script>
 <title>创作工坊 Forges — 五类创作，一个工作台</title>
 <meta name="description" content="创作工坊把图像、视频、语音、音乐与 3D 创作整合进一个桌面应用。全部在本机完成，素材不出设备，正式版一次买断 ¥799。">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -236,6 +237,12 @@ details p{margin:0;padding:0 4px 20px;color:var(--muted);font-size:14px;line-hei
 .finale .sub{color:rgba(255,255,255,.68);margin:16px auto 0}
 .finale .btn-primary{margin-top:34px;padding:15px 34px;font-size:15px}
 
+/* ---------- i18n ---------- */
+html:not(.lang-en) .t-en{display:none!important}
+html.lang-en .t-zh{display:none!important}
+.lang-switch{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:var(--r-btn);padding:8px 14px;font-size:12.5px;font-weight:600;cursor:pointer;transition:.18s ease;flex:none}
+.lang-switch:hover{color:var(--brand-ink);border-color:var(--brand-line)}
+.lang-switch svg{width:14px;height:14px}
 /* ---------- 页脚 ---------- */
 footer{background:#0c1428;color:rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.08)}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:30px;padding-bottom:34px;font-size:12.5px}
@@ -292,13 +299,17 @@ footer a:hover{color:#fff}
       创作工坊 <small>FORGES</small>
     </a>
     <nav class="links" aria-label="页面导航">
-      <a href="#why">为什么选它</a>
-      <a href="#features">五类能力</a>
-      <a href="#how">使用流程</a>
-      <a href="#access">接入方式</a>
-      <a href="#faq">常见问题</a>
+      <a href="#why"><span class="t-zh">为什么选它</span><span class="t-en">Why Forges</span></a>
+      <a href="#features"><span class="t-zh">五类能力</span><span class="t-en">Capabilities</span></a>
+      <a href="#how"><span class="t-zh">使用流程</span><span class="t-en">Workflow</span></a>
+      <a href="#access"><span class="t-zh">接入方式</span><span class="t-en">Access</span></a>
+      <a href="#faq"><span class="t-zh">常见问题</span><span class="t-en">FAQ</span></a>
     </nav>
-    <a class="nav-cta" href="#pricing">正式版 ¥799</a>
+    <button class="lang-switch" type="button" aria-label="切换语言">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
+      <span class="t-zh">EN</span><span class="t-en">中文</span>
+    </button>
+    <a class="nav-cta" href="#pricing"><span class="t-zh">正式版 ¥799</span><span class="t-en">Full ¥799</span></a>
   </div>
 </header>
 
@@ -308,19 +319,20 @@ footer a:hover{color:#fff}
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="reveal">
-        <span class="badge"><span class="dot"></span>五合一创作工作台 · 本机运行 · 一次买断</span>
-        <h1>五种创作，<br>装进<em>一个工作台</em></h1>
-        <p class="desc">图像、视频、语音、音乐、3D——过去要开五个软件，现在只用一个。
-          素材与成品都留在<b>你自己的电脑</b>里，不排队、不订阅、不按次付费。</p>
+        <span class="badge"><span class="dot"></span><span class="t-zh">五合一创作工作台 · 本机运行 · 一次买断</span><span class="t-en">All-in-one creation workbench · runs locally · one-time purchase</span></span>
+        <h1><span class="t-zh">五种创作，<br>装进<em>一个工作台</em></span><span class="t-en">Five kinds of creation, <br>in <em>one workbench</em></span></h1>
+        <p class="desc"><span class="t-zh">图像、视频、语音、音乐、3D——过去要开五个软件，现在只用一个。
+          素材与成品都留在<b>你自己的电脑</b>里，不排队、不订阅、不按次付费。</span><span class="t-en">Images, video, voice, music, 3D — five apps in the past, just one now.
+          Materials and results stay on <b>your own computer</b>, with no queues, no subscriptions, no per-use fees.</span></p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#pricing">查看定价 ¥799</a>
-          <a class="btn btn-ghost" href="#features">看看能做什么</a>
+          <a class="btn btn-primary" href="#pricing"><span class="t-zh">查看定价 ¥799</span><span class="t-en">See pricing ¥799</span></a>
+          <a class="btn btn-ghost" href="#features"><span class="t-zh">看看能做什么</span><span class="t-en">See what it can do</span></a>
         </div>
         <div class="trust">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>素材不出设备</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>断网可用</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>无订阅续费</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>单设备授权</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t-zh">素材不出设备</span><span class="t-en">Materials stay on-device</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t-zh">断网可用</span><span class="t-en">Works offline</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t-zh">无订阅续费</span><span class="t-en">No subscriptions</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t-zh">单设备授权</span><span class="t-en">Single-device license</span></span>
         </div>
       </div>
 
@@ -332,11 +344,11 @@ footer a:hover{color:#fff}
         </div>
         <div class="chip chip-a">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          素材不出设备
+          <span class="t-zh">素材不出设备</span><span class="t-en">Materials stay on-device</span>
         </div>
         <div class="chip chip-b">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/></svg>
-          5 类能力 · 一处管理
+          <span class="t-zh">5 类能力 · 一处管理</span><span class="t-en">5 capabilities · one place</span>
         </div>
       </div>
     </div>
@@ -345,10 +357,10 @@ footer a:hover{color:#fff}
   <!-- ============ 数字条 ============ -->
   <section class="stats">
     <div class="wrap reveal">
-      <div class="stat"><b>5<i> 类</i></b><span>创作能力，一个应用全覆盖</span></div>
-      <div class="stat"><b>1<i> 个</i></b><span>任务列表，统一排队与管理</span></div>
-      <div class="stat"><b>0<i> 元</i></b><span>订阅费与按次计费，永远没有</span></div>
-      <div class="stat"><b>¥799</b><span>正式版一次买断，长期使用</span></div>
+      <div class="stat"><b>5<i> 类</i></b><span><span class="t-zh">创作能力，一个应用全覆盖</span><span class="t-en">creation capabilities, all in one app</span></span></div>
+      <div class="stat"><b>1<i> 个</i></b><span><span class="t-zh">任务列表，统一排队与管理</span><span class="t-en">task list, unified queue and management</span></span></div>
+      <div class="stat"><b>0<i> 元</i></b><span><span class="t-zh">订阅费与按次计费，永远没有</span><span class="t-en">subscription or per-use fees, ever</span></span></div>
+      <div class="stat"><b>¥799</b><span><span class="t-zh">正式版一次买断，长期使用</span><span class="t-en">one-time purchase of the full version, use for good</span></span></div>
     </div>
   </section>
 
@@ -357,29 +369,29 @@ footer a:hover{color:#fff}
     <div class="wrap">
       <div class="head reveal">
         <span class="eyebrow">Why Forges</span>
-        <h2>少开四个软件，<em>少操一份心</em></h2>
-        <p class="sub">创作工坊把常用创作能力收拢到一处：一个入口、一份任务列表、一次授权。</p>
+        <h2><span class="t-zh">少开四个软件，<em>少操一份心</em></span><span class="t-en">Skip four apps, <em>skip the hassle</em></span></h2>
+        <p class="sub"><span class="t-zh">创作工坊把常用创作能力收拢到一处：一个入口、一份任务列表、一次授权。</span><span class="t-en">Forges gathers common creation capabilities in one place: one entry, one task list, one license.</span></p>
       </div>
       <div class="vs-grid reveal">
         <div class="vs-card">
-          <h3>以前 <span class="vs-tag old-tag">分散工作</span></h3>
+          <h3><span class="t-zh">以前 <span class="vs-tag old-tag">分散工作</span></span><span class="t-en">Before <span class="vs-tag old-tag">scattered work</span></span></h3>
           <ul class="vs-list">
-            <li><span class="ic x"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span><span>做一条短片，要在图片、配音、音乐、视频软件间反复导入导出</span></li>
-            <li><span class="ic x"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span><span>未发布的画面、客户素材，都得先上传到别人的服务器</span></li>
-            <li><span class="ic x"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span><span>按张计费、按月续费，用得越多成本越高</span></li>
-            <li><span class="ic x"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span><span>自己搭环境、拼脚本，动不动就出错</span></li>
+            <li><span class="ic x"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span><span><span class="t-zh">做一条短片，要在图片、配音、音乐、视频软件间反复导入导出</span><span class="t-en">Making a short video means importing and exporting back and forth between image, voiceover, music and video apps</span></span></li>
+            <li><span class="ic x"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span><span><span class="t-zh">未发布的画面、客户素材，都得先上传到别人的服务器</span><span class="t-en">Unpublished footage and client assets must first be uploaded to a third-party server</span></span></li>
+            <li><span class="ic x"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span><span><span class="t-zh">按张计费、按月续费，用得越多成本越高</span><span class="t-en">Billed per image, renewed monthly — the more you use, the more it costs</span></span></li>
+            <li><span class="ic x"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span><span><span class="t-zh">自己搭环境、拼脚本，动不动就出错</span><span class="t-en">You set up the environment and glue scripts together; things break constantly</span></span></li>
           </ul>
         </div>
         <div class="vs-arrow" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         </div>
         <div class="vs-card good">
-          <h3>现在 <span class="vs-tag new-tag">创作工坊</span></h3>
+          <h3><span class="t-zh">现在 <span class="vs-tag new-tag">创作工坊</span></span><span class="t-en">Now <span class="vs-tag new-tag">Forges</span></span></h3>
           <ul class="vs-list">
-            <li><span class="ic ok"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span><span><b>接着做</b>：五类能力在同一应用里流转，任务统一排队</span></li>
-            <li><span class="ic ok"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span><span><b>不上传</b>：所有创作在本机完成，素材和成品留在你电脑里</span></li>
-            <li><span class="ic ok"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span><span><b>一次买断</b>：¥799 之后没有月费，做得越多越划算</span></li>
-            <li><span class="ic ok"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span><span><b>打开就用</b>：选能力、填内容、看结果，流程连贯不折腾</span></li>
+            <li><span class="ic ok"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span><span><span class="t-zh"><b>接着做</b>：五类能力在同一应用里流转，任务统一排队</span><span class="t-en"><b>Keep going</b>: five capabilities flow in one app, tasks queued together</span></span></li>
+            <li><span class="ic ok"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span><span><span class="t-zh"><b>不上传</b>：所有创作在本机完成，素材和成品留在你电脑里</span><span class="t-en"><b>No upload</b>: everything runs locally, materials and results stay on your computer</span></span></li>
+            <li><span class="ic ok"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span><span><span class="t-zh"><b>一次买断</b>：¥799 之后没有月费，做得越多越划算</span><span class="t-en"><b>One-time purchase</b>: no monthly fee after ¥799 — the more you use it, the better the deal</span></span></li>
+            <li><span class="ic ok"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span><span><span class="t-zh"><b>打开就用</b>：选能力、填内容、看结果，流程连贯不折腾</span><span class="t-en"><b>Open and use</b>: pick a capability, fill in content, get results — a smooth flow</span></span></li>
           </ul>
         </div>
       </div>
@@ -391,52 +403,52 @@ footer a:hover{color:#fff}
     <div class="wrap">
       <div class="head reveal">
         <span class="eyebrow">Capabilities</span>
-        <h2>一个应用，<em>覆盖五种创作</em></h2>
-        <p class="sub">从一张图、一句话，到一段视频、一首配乐——常用创作流程都在这里。</p>
+        <h2><span class="t-zh">一个应用，<em>覆盖五种创作</em></span><span class="t-en">One app, <em>five kinds of creation</em></span></h2>
+        <p class="sub"><span class="t-zh">从一张图、一句话，到一段视频、一首配乐——常用创作流程都在这里。</span><span class="t-en">From one image or one sentence to a video clip or a soundtrack — common creation flows all live here.</span></p>
       </div>
       <div class="fgrid">
         <div class="fcard reveal">
           <div class="fico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4.5 17.5 10 12.5l3 3 2.5-2.5 4 4"/></svg></div>
-          <h3>图像创作</h3>
-          <p>按描述生成图片、在原图上改图、拆出可继续编辑的图层、把模糊图变清晰。</p>
-          <div class="use"><span>生成</span><span>改图</span><span>分层</span><span>清晰化</span></div>
+          <h3><span class="t-zh">图像创作</span><span class="t-en">Image creation</span></h3>
+          <p><span class="t-zh">按描述生成图片、在原图上改图、拆出可继续编辑的图层、把模糊图变清晰。</span><span class="t-en">Generate images from descriptions, edit on top of originals, split editable layers, sharpen blurry images.</span></p>
+          <div class="use"><span><span class="t-zh">生成</span><span class="t-en">Generate</span></span><span><span class="t-zh">改图</span><span class="t-en">Edit</span></span><span><span class="t-zh">分层</span><span class="t-en">Layers</span></span><span><span class="t-zh">清晰化</span><span class="t-en">Sharpen</span></span></div>
         </div>
         <div class="fcard reveal" style="transition-delay:.06s">
           <div class="fico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M10.5 9.3v5.4l4.6-2.7z" fill="currentColor" stroke="none"/><path d="M8 20.5h8"/></svg></div>
-          <h3>视频创作</h3>
-          <p>用图片生成短片，参考已有片段继续创作，也能让视频画面更清晰。</p>
-          <div class="use"><span>图生视频</span><span>参考生成</span><span>清晰化</span></div>
+          <h3><span class="t-zh">视频创作</span><span class="t-en">Video creation</span></h3>
+          <p><span class="t-zh">用图片生成短片，参考已有片段继续创作，也能让视频画面更清晰。</span><span class="t-en">Turn images into short videos, continue from existing clips, and make video footage clearer.</span></p>
+          <div class="use"><span><span class="t-zh">图生视频</span><span class="t-en">Image-to-video</span></span><span><span class="t-zh">参考生成</span><span class="t-en">Reference</span></span><span><span class="t-zh">清晰化</span><span class="t-en">Sharpen</span></span></div>
         </div>
         <div class="fcard reveal" style="transition-delay:.12s">
           <div class="fico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></svg></div>
-          <h3>语音合成</h3>
-          <p>文字转语音、声音克隆、音色设计，配音时从音色库直接调用。</p>
-          <div class="use"><span>配音</span><span>克隆</span><span>音色设计</span></div>
+          <h3><span class="t-zh">语音合成</span><span class="t-en">Speech synthesis</span></h3>
+          <p><span class="t-zh">文字转语音、声音克隆、音色设计，配音时从音色库直接调用。</span><span class="t-en">Text to speech, voice cloning and voice design; pick voices from the library when dubbing.</span></p>
+          <div class="use"><span><span class="t-zh">配音</span><span class="t-en">Dubbing</span></span><span><span class="t-zh">克隆</span><span class="t-en">Clone</span></span><span><span class="t-zh">音色设计</span><span class="t-en">Voice design</span></span></div>
         </div>
         <div class="fcard reveal">
           <div class="fico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
-          <h3>音乐创作</h3>
-          <p>用一段描述生成背景音乐，为短片、演示和播客配上合适的声音。</p>
-          <div class="use"><span>文生音乐</span></div>
+          <h3><span class="t-zh">音乐创作</span><span class="t-en">Music creation</span></h3>
+          <p><span class="t-zh">用一段描述生成背景音乐，为短片、演示和播客配上合适的声音。</span><span class="t-en">Generate background music from a description — score your videos, presentations and podcasts.</span></p>
+          <div class="use"><span><span class="t-zh">文生音乐</span><span class="t-en">Text-to-music</span></span></div>
         </div>
         <div class="fcard reveal" style="transition-delay:.06s">
           <div class="fico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.2v9.6L12 21l-8-4.2V7.2z"/><path d="M12 12 20 7.2M12 12v9M12 12 4 7.2"/></svg></div>
-          <h3>3D 创作</h3>
-          <p>用一张图片生成立体模型，快速拿到可以继续加工的造型。</p>
-          <div class="use"><span>图生 3D</span></div>
+          <h3><span class="t-zh">3D 创作</span><span class="t-en">3D creation</span></h3>
+          <p><span class="t-zh">用一张图片生成立体模型，快速拿到可以继续加工的造型。</span><span class="t-en">Turn a single image into a 3D model and quickly get a shape ready for further work.</span></p>
+          <div class="use"><span><span class="t-zh">图生 3D</span><span class="t-en">Image-to-3D</span></span></div>
         </div>
         <div class="fcard reveal" style="transition-delay:.12s">
           <div class="fico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.2"/></svg></div>
-          <h3>统一管理</h3>
-          <p>同一份任务列表看进度、取消排队、回看结果；切换创作时自动收拾好上一次的现场。</p>
-          <div class="use"><span>任务队列</span><span>进度与取消</span></div>
+          <h3><span class="t-zh">统一管理</span><span class="t-en">Unified management</span></h3>
+          <p><span class="t-zh">同一份任务列表看进度、取消排队、回看结果；切换创作时自动收拾好上一次的现场。</span><span class="t-en">Track progress, cancel queued tasks and review results in one task list; switching modes tidies up the previous session automatically.</span></p>
+          <div class="use"><span><span class="t-zh">任务队列</span><span class="t-en">Task queue</span></span><span><span class="t-zh">进度与取消</span><span class="t-en">Progress and cancel</span></span></div>
         </div>
         <div class="fcard all reveal">
           <div class="fico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.2v9.6L12 21l-8-4.2V7.2z"/><path d="M12 12 20 7.2M12 12v9M12 12 4 7.2"/></svg></div>
           <div>
-            <h3>一处授权，全部开放</h3>
-            <p>正式版用一个授权覆盖全部创作能力与音色音效，不用逐项付费，也不用注册账号。</p>
-            <div class="use"><span>单设备授权</span><span>离线使用</span><span>包含更新</span></div>
+            <h3><span class="t-zh">一处授权，全部开放</span><span class="t-en">One license, everything unlocked</span></h3>
+            <p><span class="t-zh">正式版用一个授权覆盖全部创作能力与音色音效，不用逐项付费，也不用注册账号。</span><span class="t-en">The full version covers all creation capabilities, voices and sound effects with one license — no per-item fees, no account signup.</span></p>
+            <div class="use"><span><span class="t-zh">单设备授权</span><span class="t-en">Single-device</span></span><span><span class="t-zh">离线使用</span><span class="t-en">Offline use</span></span><span><span class="t-zh">包含更新</span><span class="t-en">Updates included</span></span></div>
           </div>
         </div>
       </div>
@@ -448,22 +460,22 @@ footer a:hover{color:#fff}
     <div class="wrap">
       <div class="head reveal">
         <span class="eyebrow">How it works</span>
-        <h2>从想法到成品，<em>只要三步</em></h2>
+        <h2><span class="t-zh">从想法到成品，<em>只要三步</em></span><span class="t-en">From idea to result, <em>in three steps</em></span></h2>
       </div>
       <div class="steps">
         <div class="step reveal">
-          <h3>选一种创作</h3>
-          <p>在左侧选图像、视频、语音、音乐或 3D，进入对应的工作区。</p>
+          <h3><span class="t-zh">选一种创作</span><span class="t-en">Pick a mode</span></h3>
+          <p><span class="t-zh">在左侧选图像、视频、语音、音乐或 3D，进入对应的工作区。</span><span class="t-en">Choose image, video, voice, music or 3D on the left to enter its workspace.</span></p>
           <div class="track"><i></i></div>
         </div>
         <div class="step reveal" style="transition-delay:.08s">
-          <h3>写下你要的</h3>
-          <p>填一句描述，或放上一张自己的图、一段参考素材。</p>
+          <h3><span class="t-zh">写下你要的</span><span class="t-en">Describe what you want</span></h3>
+          <p><span class="t-zh">填一句描述，或放上一张自己的图、一段参考素材。</span><span class="t-en">Type a description, or drop in your own image or reference material.</span></p>
           <div class="track"><i style="width:62%"></i></div>
         </div>
         <div class="step reveal" style="transition-delay:.16s">
-          <h3>在列表里取结果</h3>
-          <p>提交后继续做别的事，任务排好队推进，完成即可查看。</p>
+          <h3><span class="t-zh">在列表里取结果</span><span class="t-en">Collect results in the list</span></h3>
+          <p><span class="t-zh">提交后继续做别的事，任务排好队推进，完成即可查看。</span><span class="t-en">Submit and move on — tasks queue up and advance; check back when done.</span></p>
           <div class="track"><i style="width:100%"></i></div>
         </div>
       </div>
@@ -475,8 +487,8 @@ footer a:hover{color:#fff}
     <div class="wrap">
       <div class="head reveal">
         <span class="eyebrow">Ways to use</span>
-        <h2>同一套能力，<em>三种入口</em></h2>
-        <p class="sub">桌面里集中创作，命令行里批处理，或者交给你的 AI 助手——背后是同一个本地工作台，正式版全部包含。</p>
+        <h2><span class="t-zh">同一套能力，<em>三种入口</em></span><span class="t-en">One capability set, <em>three ways in</em></span></h2>
+        <p class="sub"><span class="t-zh">桌面里集中创作，命令行里批处理，或者交给你的 AI 助手——背后是同一个本地工作台，正式版全部包含。</span><span class="t-en">Create centrally in the desktop app, batch-process via command line, or hand it to your AI assistant — behind them all is the same local workbench, all included in the full version.</span></p>
       </div>
       <div class="access-grid">
         <article class="access-card reveal">
@@ -486,12 +498,12 @@ footer a:hover{color:#fff}
             </div>
             <div>
               <div class="access-name">SERVER</div>
-              <h3 class="access-title">本地服务</h3>
+              <h3 class="access-title"><span class="t-zh">本地服务</span><span class="t-en">Local service</span></h3>
             </div>
           </div>
-          <p>启动一次，桌面界面、命令行和技能包共用同一个工作台。任务统一排队、进度统一查看，所有创作都在你的电脑上完成。</p>
-          <div class="access-tags"><span>统一任务队列</span><span>一次授权</span><span>本机运行</span></div>
-          <div class="access-foot">适合 <b>日常集中创作</b></div>
+          <p><span class="t-zh">启动一次，桌面界面、命令行和技能包共用同一个工作台。任务统一排队、进度统一查看，所有创作都在你的电脑上完成。</span><span class="t-en">Start once and the desktop UI, command line and skill pack share one workbench. Tasks queue together, progress in one view, and all creation happens on your computer.</span></p>
+          <div class="access-tags"><span><span class="t-zh">统一任务队列</span><span class="t-en">Unified task queue</span></span><span><span class="t-zh">一次授权</span><span class="t-en">One license</span></span><span><span class="t-zh">本机运行</span><span class="t-en">Runs locally</span></span></div>
+          <div class="access-foot"><span class="t-zh">适合 <b>日常集中创作</b></span><span class="t-en">Best for <b>daily focused creation</b></span></div>
         </article>
         <article class="access-card reveal" style="transition-delay:.08s">
           <div class="access-head">
@@ -500,12 +512,12 @@ footer a:hover{color:#fff}
             </div>
             <div>
               <div class="access-name">CLI</div>
-              <h3 class="access-title">命令行</h3>
+              <h3 class="access-title"><span class="t-zh">命令行</span><span class="t-en">Command line</span></h3>
             </div>
           </div>
-          <p>五类创作都有对应命令。写个脚本就能批量出图、批量配音，也能随时查询任务、取消排队，把创作接进你自己的自动化流程。</p>
-          <div class="access-tags"><span>批量处理</span><span>任务查询与取消</span><span>脚本调用</span></div>
-          <div class="access-foot">适合 <b>批量与自动化</b></div>
+          <p><span class="t-zh">五类创作都有对应命令。写个脚本就能批量出图、批量配音，也能随时查询任务、取消排队，把创作接进你自己的自动化流程。</span><span class="t-en">Every capability has a command. Script batch image generation or batch dubbing, query and cancel tasks anytime, and wire creation into your own automation.</span></p>
+          <div class="access-tags"><span><span class="t-zh">批量处理</span><span class="t-en">Batch processing</span></span><span><span class="t-zh">任务查询与取消</span><span class="t-en">Query and cancel</span></span><span><span class="t-zh">脚本调用</span><span class="t-en">Scripting</span></span></div>
+          <div class="access-foot"><span class="t-zh">适合 <b>批量与自动化</b></span><span class="t-en">Best for <b>batch and automation</b></span></div>
         </article>
         <article class="access-card reveal" style="transition-delay:.16s">
           <div class="access-head">
@@ -514,12 +526,12 @@ footer a:hover{color:#fff}
             </div>
             <div>
               <div class="access-name">SKILL</div>
-              <h3 class="access-title">AI 助手技能</h3>
+              <h3 class="access-title"><span class="t-zh">AI 助手技能</span><span class="t-en">AI assistant skill</span></h3>
             </div>
           </div>
-          <p>给 AI 助手装上创作技能。用平常的话说一句「画一张插图」「给这段视频配音」，助手就会挑对工具、走完流程。还附带短剧生产模板，剧本、分镜与资产清单都能整理好。</p>
-          <div class="access-tags"><span>自然语言驱动</span><span>自动选工具</span><span>附带短剧模板</span></div>
-          <div class="access-foot">适合 <b>用对话完成创作</b></div>
+          <p><span class="t-zh">给 AI 助手装上创作技能。用平常的话说一句「画一张插图」「给这段视频配音」，助手就会挑对工具、走完流程。还附带短剧生产模板，剧本、分镜与资产清单都能整理好。</span><span class="t-en">Equip your AI assistant with creation skills. Say something like "draw an illustration" or "dub this video" in plain words, and it picks the right tools and runs the flow. Short-drama production templates included — scripts, storyboards and asset lists, all organized.</span></p>
+          <div class="access-tags"><span><span class="t-zh">自然语言驱动</span><span class="t-en">Natural language</span></span><span><span class="t-zh">自动选工具</span><span class="t-en">Auto tool choice</span></span><span><span class="t-zh">附带短剧模板</span><span class="t-en">Drama templates</span></span></div>
+          <div class="access-foot"><span class="t-zh">适合 <b>用对话完成创作</b></span><span class="t-en">Best for <b>creating by conversation</b></span></div>
         </article>
       </div>
     </div>
@@ -530,22 +542,22 @@ footer a:hover{color:#fff}
     <div class="wrap">
       <div class="head center reveal" style="margin-bottom:0">
         <span class="eyebrow">Pricing</span>
-        <h2>一次买断，<em>五类能力全开放</em></h2>
-        <p class="sub">没有月费，没有按次计费。正式版按单台设备授权，长期使用。</p>
+        <h2><span class="t-zh">一次买断，<em>五类能力全开放</em></span><span class="t-en">One purchase, <em>all five unlocked</em></span></h2>
+        <p class="sub"><span class="t-zh">没有月费，没有按次计费。正式版按单台设备授权，长期使用。</span><span class="t-en">No monthly fees, no per-use charges. The full version is licensed per device, for the long term.</span></p>
       </div>
       <div class="plan reveal">
-        <span class="ribbon">正式版</span>
+        <span class="ribbon"><span class="t-zh">正式版</span><span class="t-en">Full version</span></span>
         <h3>创作工坊</h3>
-        <p class="plan-sub">适合想把创作留在自己电脑上的你</p>
-        <p class="price"><b>¥799</b><span>/ 一次性买断</span></p>
+        <p class="plan-sub"><span class="t-zh">适合想把创作留在自己电脑上的你</span><span class="t-en">For those who want to keep creation on their own computer</span></p>
+        <p class="price"><b>¥799</b><span><span class="t-zh">/ 一次性买断</span><span class="t-en">/ one-time purchase</span></span></p>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>图像、视频、语音、音乐、3D 全部开放，无功能限制</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>音色与音效能力一并包含</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>本机使用，无需联网验证，无需注册账号</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>包含后续版本更新</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-zh">图像、视频、语音、音乐、3D 全部开放，无功能限制</span><span class="t-en">Image, video, voice, music and 3D all unlocked, no feature limits</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-zh">音色与音效能力一并包含</span><span class="t-en">Voice and sound-effect capabilities included</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-zh">本机使用，无需联网验证，无需注册账号</span><span class="t-en">Runs locally — no online verification, no account signup</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-zh">包含后续版本更新</span><span class="t-en">Includes future version updates</span></span></li>
         </ul>
-        <a class="btn btn-primary" href="mailto:contact@cd-ii.com?subject=%E8%B4%AD%E4%B9%B0%20%E5%88%9B%E4%BD%9C%E5%B7%A5%E5%9D%8A%20%E6%AD%A3%E5%BC%8F%E7%89%88">联系购买正式版 →</a>
-        <p class="plan-note">想了解更多，欢迎来信：contact@cd-ii.com</p>
+        <a class="btn btn-primary" href="mailto:contact@cd-ii.com?subject=%E8%B4%AD%E4%B9%B0%20%E5%88%9B%E4%BD%9C%E5%B7%A5%E5%9D%8A%20%E6%AD%A3%E5%BC%8F%E7%89%88"><span class="t-zh">联系购买正式版 →</span><span class="t-en">Contact to buy the full version →</span></a>
+        <p class="plan-note"><span class="t-zh">想了解更多，欢迎来信：contact@cd-ii.com</span><span class="t-en">Questions? Write to us: contact@cd-ii.com</span></p>
       </div>
     </div>
   </section>
@@ -555,28 +567,28 @@ footer a:hover{color:#fff}
     <div class="wrap narrow">
       <div class="head reveal">
         <span class="eyebrow">FAQ</span>
-        <h2>常见问题</h2>
+        <h2><span class="t-zh">常见问题</span><span class="t-en">FAQ</span></h2>
       </div>
       <div class="reveal">
         <details>
-          <summary>创作过程需要联网吗？</summary>
-          <p>不需要。图像、视频、语音、音乐和 3D 创作都在本机完成，素材和成品都留在你的电脑里，断网也能继续用。</p>
+          <summary><span class="t-zh">创作过程需要联网吗？</span><span class="t-en">Does creation need internet?</span></summary>
+          <p><span class="t-zh">不需要。图像、视频、语音、音乐和 3D 创作都在本机完成，素材和成品都留在你的电脑里，断网也能继续用。</span><span class="t-en">No. Image, video, voice, music and 3D creation all run locally — materials and results stay on your computer, and everything works offline.</span></p>
         </details>
         <details>
-          <summary>正式版包含哪些能力？</summary>
-          <p>五类创作全部开放，另含音色与音效管理。同一份授权覆盖所有功能，没有单独的加购项。</p>
+          <summary><span class="t-zh">正式版包含哪些能力？</span><span class="t-en">What does the full version include?</span></summary>
+          <p><span class="t-zh">五类创作全部开放，另含音色与音效管理。同一份授权覆盖所有功能，没有单独的加购项。</span><span class="t-en">All five creation types, plus voice and sound-effect management. One license covers everything — no separate add-ons.</span></p>
         </details>
         <details>
-          <summary>后续还会有费用吗？</summary>
-          <p>没有订阅费，也不按使用次数收费。¥799 是正式版的一次性费用，后续版本更新同样包含在内。</p>
+          <summary><span class="t-zh">后续还会有费用吗？</span><span class="t-en">Any future fees?</span></summary>
+          <p><span class="t-zh">没有订阅费，也不按使用次数收费。¥799 是正式版的一次性费用，后续版本更新同样包含在内。</span><span class="t-en">No subscription fees and no per-use charges. ¥799 is the one-time price of the full version, and future updates are included.</span></p>
         </details>
         <details>
-          <summary>可以在多台电脑上使用吗？</summary>
-          <p>正式版按单台设备授权。换电脑或增加设备时，来信联系我们处理。</p>
+          <summary><span class="t-zh">可以在多台电脑上使用吗？</span><span class="t-en">Can I use it on multiple computers?</span></summary>
+          <p><span class="t-zh">正式版按单台设备授权。换电脑或增加设备时，来信联系我们处理。</span><span class="t-en">The full version is licensed per device. To move computers or add devices, email us and we will sort it out.</span></p>
         </details>
         <details>
-          <summary>本地服务、命令行和技能包要另外收费吗？</summary>
-          <p>不用。三种入口都包含在正式版里，同一份授权即可使用，没有单独的加购项。</p>
+          <summary><span class="t-zh">本地服务、命令行和技能包要另外收费吗？</span><span class="t-en">Do the local service, CLI and skill pack cost extra?</span></summary>
+          <p><span class="t-zh">不用。三种入口都包含在正式版里，同一份授权即可使用，没有单独的加购项。</span><span class="t-en">No. All three are included in the full version and work with the same license — no separate add-ons.</span></p>
         </details>
       </div>
     </div>
@@ -586,9 +598,9 @@ footer a:hover{color:#fff}
   <section class="finale">
     <div class="inner wrap reveal">
       <span class="eyebrow" style="color:#9db9ff">Get Started</span>
-      <h2>创作工具，就该<em style="background:linear-gradient(120deg,#7da2ff,#c3d6ff);-webkit-background-clip:text;background-clip:text">听你的</em></h2>
-      <p class="sub">五类能力收进一个应用，素材留在自己的电脑里。</p>
-      <a class="btn btn-primary" href="#pricing">查看正式版 ¥799</a>
+      <h2><span class="t-zh">创作工具，就该<em style="background:linear-gradient(120deg,#7da2ff,#c3d6ff);-webkit-background-clip:text;background-clip:text">听你的</em></span><span class="t-en">Creation tools should <em style="background:linear-gradient(120deg,#7da2ff,#c3d6ff);-webkit-background-clip:text;background-clip:text">follow your rules</em></span></h2>
+      <p class="sub"><span class="t-zh">五类能力收进一个应用，素材留在自己的电脑里。</span><span class="t-en">Five capabilities in one app, materials kept on your own computer.</span></p>
+      <a class="btn btn-primary" href="#pricing"><span class="t-zh">查看正式版 ¥799</span><span class="t-en">See the full version ¥799</span></a>
     </div>
   </section>
 
@@ -600,9 +612,9 @@ footer a:hover{color:#fff}
       <span class="mark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><use href="#forges-logo"/></svg></span>
       创作工坊 Forges
     </div>
-    <span>五类创作，一个工作台</span>
+    <span><span class="t-zh">五类创作，一个工作台</span><span class="t-en">Five creations, one workbench</span></span>
     <a href="mailto:contact@cd-ii.com">contact@cd-ii.com</a>
-    <span>© 2026 创作工坊</span>
+    <span><span class="t-zh">© 2026 创作工坊</span><span class="t-en">© 2026 Forges</span></span>
   </div>
 </footer>
 
@@ -618,5 +630,24 @@ footer a:hover{color:#fff}
 })();
 </script>
 
+<script>
+(function(){
+  var btn=document.querySelector('.lang-switch');
+  var T={zh:'创作工坊 Forges — 五类创作，一个工作台',en:'Forges — Five kinds of creation, one workbench'};
+  function isEn(){return document.documentElement.classList.contains('lang-en')}
+  function apply(){
+    var en=isEn();
+    document.documentElement.lang=en?'en':'zh-CN';
+    document.title=T[en?'en':'zh'];
+    btn.setAttribute('aria-label',en?'切换到中文':'Switch to English');
+  }
+  btn.addEventListener('click',function(){
+    document.documentElement.classList.toggle('lang-en');
+    try{localStorage.setItem('site-lang',isEn()?'en':'zh')}catch(e){}
+    apply();
+  });
+  apply();
+})();
+</script>
 </body>
 </html>

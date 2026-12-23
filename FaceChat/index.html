@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>语音对话数字人 FaceChat — 和数字人面对面聊天的本地桌面应用</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml" />
+<script>(function(){try{var s=localStorage.getItem("site-lang");var en=s?s==="en":!/^zh/i.test(navigator.language||"zh");if(en){var h=document.documentElement;h.classList.add("lang-en");h.setAttribute("lang","en")}}catch(e){}})();</script>
 <meta name="description" content="语音对话数字人 FaceChat：点开麦克风即说即聊，说完停顿自动发送；数字人开口回应、口型同步、待机自然，音色用一句话即可设计。对话内容只存本机，断网照常可用。免费试用。" />
 <style>
 :root{
@@ -107,6 +108,12 @@ img{display:block;max-width:100%}
 .contact-mail{display:inline-block;margin-top:16px;color:var(--brand);font-size:16px;font-weight:600;border-bottom:1px dashed var(--brand);padding-bottom:2px}
 .contact-mail:hover{opacity:.85}
 .contact .cta{margin-top:0}
+/* ---------- i18n ---------- */
+html:not(.lang-en) .t-en{display:none!important}
+html.lang-en .t-zh{display:none!important}
+.lang-switch{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--dim);border-radius:10px;padding:7px 13px;font-size:13px;font-weight:500;cursor:pointer;transition:color .2s,border-color .2s;flex-shrink:0}
+.lang-switch:hover{color:var(--brand);border-color:var(--brand)}
+.lang-switch svg{width:15px;height:15px}
 /* footer */
 .footer{border-top:1px solid var(--border);padding:34px 0;color:var(--faint);font-size:13px}
 .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -143,14 +150,18 @@ img{display:block;max-width:100%}
   <div class="container nav-inner">
     <a class="brand" href="#top">
       <img class="logo" src="logo.svg" alt="FaceChat" />
-      <span>FaceChat <span class="en">和数字人面对面聊天的本地桌面应用</span></span>
+      <span>FaceChat <span class="en"><span class="t-zh">和数字人面对面聊天的本地桌面应用</span><span class="t-en">Local-first desktop app for talking with a digital human</span></span></span>
     </a>
     <div class="nav-links">
-      <a href="#core">核心能力</a>
-      <a href="#features">功能清单</a>
-      <a href="#local">本地优先</a>
-      <a href="#contact">联系</a>
+      <a href="#core"><span class="t-zh">核心能力</span><span class="t-en">Core</span></a>
+      <a href="#features"><span class="t-zh">功能清单</span><span class="t-en">Features</span></a>
+      <a href="#local"><span class="t-zh">本地优先</span><span class="t-en">Local-first</span></a>
+      <a href="#contact"><span class="t-zh">联系</span><span class="t-en">Contact</span></a>
     </div>
+    <button class="lang-switch" type="button" aria-label="切换语言">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
+      <span class="t-zh">EN</span><span class="t-en">中文</span>
+    </button>
   </div>
 </nav>
 
@@ -158,21 +169,21 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="hero-grid">
       <div>
-        <h1>让屏幕里的<br /><span class="hl">数字人，听你说话、开口回应</span></h1>
-        <p class="lead">打开软件，对面就是一个会听、会说的数字人。点开麦克风即说即聊，<b>说完停顿自动发送</b>，对方开口回应、口型同步，像视频通话一样面对面对话。</p>
-        <p class="tagline">音色用一句话即可设计；待机画面自然在线；对话内容只存本机，断网照常可用。</p>
+        <h1><span class="t-zh">让屏幕里的</span><span class="t-en">Meet the digital human</span><br /><span class="hl"><span class="t-zh">数字人，听你说话、开口回应</span><span class="t-en">that listens and talks back</span></span></h1>
+        <p class="lead"><span class="t-zh">打开软件，对面就是一个会听、会说的数字人。点开麦克风即说即聊，<b>说完停顿自动发送</b>，对方开口回应、口型同步，像视频通话一样面对面对话。</span><span class="t-en">Open the app and a digital human that listens and speaks is right across from you. Tap the mic and just talk — <b>it auto-sends when you pause</b>, and the human replies with lip-synced speech, like a face-to-face video call.</span></p>
+        <p class="tagline"><span class="t-zh">音色用一句话即可设计；待机画面自然在线；对话内容只存本机，断网照常可用。</span><span class="t-en">Design the voice with one sentence; natural idle motion; conversations stay on your device, online or off.</span></p>
         <div class="cta">
           <a class="btn btn-primary" href="mailto:contact@cd-ii.com?subject=%E7%94%B3%E8%AF%B7%20FaceChat%20%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8&amp;body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%20FaceChat%20%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8%E7%89%88%EF%BC%88Windows%EF%BC%89%E3%80%82">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            申请免费试用
+            <span class="t-zh">申请免费试用</span><span class="t-en">Request free trial</span>
           </a>
-          <a class="btn btn-ghost" href="#core">了解核心能力</a>
+          <a class="btn btn-ghost" href="#core"><span class="t-zh">了解核心能力</span><span class="t-en">Explore core features</span></a>
         </div>
       </div>
       <div class="mock" data-reveal>
         <div class="mock-top">
           <div class="dots"><i></i><i></i><i></i></div>
-          <span>FaceChat · 对话中</span>
+          <span>FaceChat · <span class="t-zh">对话中</span><span class="t-en">In conversation</span></span>
         </div>
         <img src="screenshot.png" alt="语音对话数字人 FaceChat 主界面" loading="lazy" />
       </div>
@@ -184,29 +195,29 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="sec-head" data-reveal>
       <div class="eyebrow">CORE</div>
-      <h2>四件核心的事，做到极致</h2>
-      <p>不堆功能，只把「和数字人自然地面对面聊天」这一件事做完整。</p>
+      <h2><span class="t-zh">四件核心的事，做到极致</span><span class="t-en">Four core things, done right</span></h2>
+      <p><span class="t-zh">不堆功能，只把「和数字人自然地面对面聊天」这一件事做完整。</span><span class="t-en">No feature bloat — one thing done completely: chatting face-to-face with a digital human, naturally.</span></p>
     </div>
     <div class="grid4">
       <div class="card" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg></div>
-        <h3>开口即聊</h3>
-        <p>点开麦克风就能对话，说完稍作停顿自动发送，不用点按钮，聊天像面对面说话一样自然。</p>
+        <h3><span class="t-zh">开口即聊</span><span class="t-en">Talk instantly</span></h3>
+        <p><span class="t-zh">点开麦克风就能对话，说完稍作停顿自动发送，不用点按钮，聊天像面对面说话一样自然。</span><span class="t-en">Tap the mic and start talking; it auto-sends after a short pause. No button pressing — conversation flows like talking in person.</span></p>
       </div>
       <div class="card" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M9 11.5c1 1 2 1.5 3 1.5s2-.5 3-1.5"/></svg></div>
-        <h3>口型同步数字人</h3>
-        <p>对方回应时口型与语音同步，不说话时保持自然待机；打开软件就是「人在对面」的在场感。</p>
+        <h3><span class="t-zh">口型同步数字人</span><span class="t-en">Lip-synced digital human</span></h3>
+        <p><span class="t-zh">对方回应时口型与语音同步，不说话时保持自然待机；打开软件就是「人在对面」的在场感。</span><span class="t-en">When it replies, lip movement matches the voice; when silent, it rests naturally. Open the app and someone is truly across from you.</span></p>
       </div>
       <div class="card" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 3c-4 0-7 3-7 7v2c0 5 3 9 7 9s7-4 7-9v-2c0-4-3-7-7-7z"/><path d="M9 12h2M15 12h-2" opacity="0"/><path d="M8.5 12h7M8.5 12c0 2 1.5 3.5 3.5 3.5s3.5-1.5 3.5-3.5"/></svg></div>
-        <h3>音色一句话设计</h3>
-        <p>想要什么声音，写一句话就行：温柔甜美、沉稳大气、活泼明亮……按你的喜好来，随时可改。</p>
+        <h3><span class="t-zh">音色一句话设计</span><span class="t-en">Design the voice in one sentence</span></h3>
+        <p><span class="t-zh">想要什么声音，写一句话就行：温柔甜美、沉稳大气、活泼明亮……按你的喜好来，随时可改。</span><span class="t-en">Want a certain voice? Write one line: gentle, deep, bright, lively — your preference, changeable anytime.</span></p>
       </div>
       <div class="card" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
-        <h3>本地运行</h3>
-        <p>语音与对话全部在本机处理和保存，不连接任何外部服务器；断网也照常聊，数据不出电脑。</p>
+        <h3><span class="t-zh">本地运行</span><span class="t-en">Runs locally</span></h3>
+        <p><span class="t-zh">语音与对话全部在本机处理和保存，不连接任何外部服务器；断网也照常聊，数据不出电脑。</span><span class="t-en">Voice and conversation are processed and stored on your machine, connecting to no external server; it works offline and data never leaves your computer.</span></p>
       </div>
     </div>
   </div>
@@ -216,33 +227,33 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="sec-head" data-reveal>
       <div class="eyebrow">FEATURES</div>
-      <h2>功能清单</h2>
-      <p>从开口说话到翻看历史，全部在本地完成，不需要账号、不需要联网。</p>
+      <h2><span class="t-zh">功能清单</span><span class="t-en">Feature list</span></h2>
+      <p><span class="t-zh">从开口说话到翻看历史，全部在本地完成，不需要账号、不需要联网。</span><span class="t-en">From speaking to browsing history, everything happens locally — no account, no internet needed.</span></p>
     </div>
     <div class="grid2">
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-        <div><h3>麦克风一键开关</h3><p>聆听状态清晰可见，正在聆听时点击即可关闭；说什么、何时说，主动权始终在你手里。</p></div>
+        <div><h3><span class="t-zh">麦克风一键开关</span><span class="t-en">One-tap mic</span></h3><p><span class="t-zh">聆听状态清晰可见，正在聆听时点击即可关闭；说什么、何时说，主动权始终在你手里。</span><span class="t-en">Listening state is clearly visible; click to stop while listening. What you say and when — always your call.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-4-8"/><polyline points="22 4 12 14 9 11"/></svg></div>
-        <div><h3>停顿自动发送</h3><p>说完话稍作停顿自动发出，不必按发送键；想接着说就继续说，节奏由你掌握。</p></div>
+        <div><h3><span class="t-zh">停顿自动发送</span><span class="t-en">Auto-send on pause</span></h3><p><span class="t-zh">说完话稍作停顿自动发出，不必按发送键；想接着说就继续说，节奏由你掌握。</span><span class="t-en">Your words send automatically after a short pause — no send button. Keep talking when you want; the pace is yours.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10" r="2.5"/></svg></div>
-        <div><h3>自然待机画面</h3><p>不说话时数字人保持自然的待机状态，随时开口都有「对方就在屏幕里」的临场感。</p></div>
+        <div><h3><span class="t-zh">自然待机画面</span><span class="t-en">Natural idle motion</span></h3><p><span class="t-zh">不说话时数字人保持自然的待机状态，随时开口都有「对方就在屏幕里」的临场感。</span><span class="t-en">The human stays in a natural idle state when quiet, keeping the sense of someone right inside your screen.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg></div>
-        <div><h3>会话历史本地保存</h3><p>每段对话自动记录在本机，按时间随时翻看；不想要的内容可一键清空，磁盘不可写时也不崩溃。</p></div>
+        <div><h3><span class="t-zh">会话历史本地保存</span><span class="t-en">Local conversation history</span></h3><p><span class="t-zh">每段对话自动记录在本机，按时间随时翻看；不想要的内容可一键清空，磁盘不可写时也不崩溃。</span><span class="t-en">Every conversation is recorded on your machine and browsable by time; clear anything with one click, and it stays stable even when disk writes fail.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-        <div><h3>状态一目了然</h3><p>语音与口型各环节的可用状态实时呈现，哪个环节没准备好一眼定位，排查不用猜。</p></div>
+        <div><h3><span class="t-zh">状态一目了然</span><span class="t-en">Status at a glance</span></h3><p><span class="t-zh">语音与口型各环节的可用状态实时呈现，哪个环节没准备好一眼定位，排查不用猜。</span><span class="t-en">Availability of each stage — voice and lip-sync — is shown live, so the unready one is spotted instantly.</span></p></div>
       </div>
       <div class="feature" data-reveal>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg></div>
-        <div><h3>全中文界面</h3><p>界面与提示全中文，设置项带说明、填错自动纠正，不需要看文档就能上手。</p></div>
+        <div><h3><span class="t-zh">全中文界面</span><span class="t-en">Chinese-first UI</span></h3><p><span class="t-zh">界面与提示全中文，设置项带说明、填错自动纠正，不需要看文档就能上手。</span><span class="t-en">Interface and prompts are in Chinese, with explained settings and self-correcting inputs — no manual needed.</span></p></div>
       </div>
     </div>
   </div>
@@ -252,19 +263,19 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="sec-head center" data-reveal>
       <div class="eyebrow">LOCAL-FIRST</div>
-      <h2>说的话，不出你的电脑</h2>
-      <p>和数字人说的话属于你自己，这些内容理应留在你自己的设备上。</p>
+      <h2><span class="t-zh">说的话，不出你的电脑</span><span class="t-en">Your words never leave your computer</span></h2>
+      <p><span class="t-zh">和数字人说的话属于你自己，这些内容理应留在你自己的设备上。</span><span class="t-en">What you say to the digital human belongs to you, and it should stay on your own device.</span></p>
     </div>
     <div class="privacy" data-reveal>
       <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7Z"/><polyline points="9 12 11 14 15 10"/></svg></div>
       <div>
-        <h3>本地运行，对话只存本机</h3>
-        <p>FaceChat 是纯本地桌面程序：你说的话、对方的回应、会话记录全部留在你自己的电脑里，运行时不连接任何外部服务器，无需账号体系。断网也照常对话。</p>
+        <h3><span class="t-zh">本地运行，对话只存本机</span><span class="t-en">Runs locally, conversations stay on your machine</span></h3>
+        <p><span class="t-zh">FaceChat 是纯本地桌面程序：你说的话、对方的回应、会话记录全部留在你自己的电脑里，运行时不连接任何外部服务器，无需账号体系。断网也照常对话。</span><span class="t-en">FaceChat is a pure local desktop app: what you say, the replies and the conversation history all stay on your computer. It connects to no external server and needs no account. Conversations work offline too.</span></p>
         <div class="pills">
-          <span class="pill">数据仅存本地</span>
-          <span class="pill">无网络请求</span>
-          <span class="pill">无账号体系</span>
-          <span class="pill">断网可用</span>
+          <span class="pill"><span class="t-zh">数据仅存本地</span><span class="t-en">Data stays local</span></span>
+          <span class="pill"><span class="t-zh">无网络请求</span><span class="t-en">No network requests</span></span>
+          <span class="pill"><span class="t-zh">无账号体系</span><span class="t-en">No accounts</span></span>
+          <span class="pill"><span class="t-zh">断网可用</span><span class="t-en">Works offline</span></span>
         </div>
       </div>
     </div>
@@ -275,16 +286,16 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="get" data-reveal>
       <div>
-        <h2>申请免费试用，开口聊一聊</h2>
-        <p>填写邮件申请免费试用版，我们会回复下载地址。程序在本机运行，Windows 电脑即可使用。</p>
+        <h2><span class="t-zh">申请免费试用，开口聊一聊</span><span class="t-en">Request a free trial and start talking</span></h2>
+        <p><span class="t-zh">填写邮件申请免费试用版，我们会回复下载地址。程序在本机运行，Windows 电脑即可使用。</span><span class="t-en">Email us for the free trial and we will reply with the download link. Runs on your machine — any Windows PC works.</span></p>
         <div class="pills">
           <span class="pill">Windows 10 / 11</span>
-          <span class="pill">免费试用</span>
-          <span class="pill">全中文界面</span>
+          <span class="pill"><span class="t-zh">免费试用</span><span class="t-en">Free trial</span></span>
+          <span class="pill"><span class="t-zh">全中文界面</span><span class="t-en">Chinese UI</span></span>
         </div>
       </div>
       <div class="cta" style="margin-top:0">
-        <a class="btn btn-light" href="mailto:contact@cd-ii.com?subject=%E7%94%B3%E8%AF%B7%20FaceChat%20%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8&amp;body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%20FaceChat%20%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8%E7%89%88%EF%BC%88Windows%EF%BC%89%E3%80%82">申请免费试用</a>
+        <a class="btn btn-light" href="mailto:contact@cd-ii.com?subject=%E7%94%B3%E8%AF%B7%20FaceChat%20%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8&amp;body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%20FaceChat%20%E5%85%8D%E8%B4%B9%E8%AF%95%E7%94%A8%E7%89%88%EF%BC%88Windows%EF%BC%89%E3%80%82"><span class="t-zh">申请免费试用</span><span class="t-en">Request free trial</span></a>
       </div>
     </div>
   </div>
@@ -294,12 +305,12 @@ img{display:block;max-width:100%}
   <div class="container">
     <div class="contact" data-reveal>
       <div>
-        <h3>联系我</h3>
-        <p>功能建议、问题反馈或想聊聊本地数字人工具，都欢迎来信。</p>
+        <h3><span class="t-zh">联系我</span><span class="t-en">Contact me</span></h3>
+        <p><span class="t-zh">功能建议、问题反馈或想聊聊本地数字人工具，都欢迎来信。</span><span class="t-en">Feature ideas, bug reports, or just talking local digital-human tools — all welcome.</span></p>
         <a class="contact-mail" href="mailto:contact@cd-ii.com">contact@cd-ii.com</a>
       </div>
       <div class="cta" style="margin-top:0">
-        <a class="btn btn-ghost" href="mailto:contact@cd-ii.com">发送邮件</a>
+        <a class="btn btn-ghost" href="mailto:contact@cd-ii.com"><span class="t-zh">发送邮件</span><span class="t-en">Send email</span></a>
       </div>
     </div>
   </div>
@@ -307,7 +318,7 @@ img{display:block;max-width:100%}
 
 <footer class="footer">
   <div class="container footer-inner">
-    <div>语音对话数字人 FaceChat · 本地优先 · Windows</div>
+    <div><span class="t-zh">语音对话数字人 FaceChat · 本地优先 · Windows</span><span class="t-en">FaceChat digital human · Local-first · Windows</span></div>
     <div><a href="https://cd-ii.com/" target="_blank" rel="noopener">cd-ii.com</a> · <a href="mailto:contact@cd-ii.com">contact@cd-ii.com</a></div>
   </div>
 </footer>
@@ -322,6 +333,25 @@ img{display:block;max-width:100%}
     entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('shown');io.unobserve(en.target)}});
   },{threshold:0.12});
   els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script>
+(function(){
+  var btn=document.querySelector('.lang-switch');
+  var T={zh:'语音对话数字人 FaceChat — 和数字人面对面聊天的本地桌面应用',en:'FaceChat — Talk face-to-face with a digital human, on your desktop'};
+  function isEn(){return document.documentElement.classList.contains('lang-en')}
+  function apply(){
+    var en=isEn();
+    document.documentElement.lang=en?'en':'zh-CN';
+    document.title=T[en?'en':'zh'];
+    btn.setAttribute('aria-label',en?'切换到中文':'Switch to English');
+  }
+  btn.addEventListener('click',function(){
+    document.documentElement.classList.toggle('lang-en');
+    try{localStorage.setItem('site-lang',isEn()?'en':'zh')}catch(e){}
+    apply();
+  });
+  apply();
 })();
 </script>
 </body>
